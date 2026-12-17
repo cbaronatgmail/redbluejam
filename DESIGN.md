@@ -21,21 +21,25 @@ This document is the authoritative Phase 1 rules specification for **Red Blue Ja
 ### 1.2 Player Inventory & Movement
 - **4-Way Cardinal Walking:** The player moves one tile at a time North (`(0, -1)`), South (`(0, +1)`), East (`(+1, 0)`), or West (`(-1, 0)`). Diagonal movement across corners is disallowed. (On touchscreen UI, tapping any reachable tile walks the shortest valid cardinal A* path step-by-step.)
 - **Single-Slot Inventory:** The player holds **at most one** carryable item (`Crate`, `Connector`, `ColorConverter`, or `Jammer`) at a time, or is empty-handed (`None`).
-- **Adjacent Slot Interaction (`PICK_UP` / `PLACE`):**
-  - Carryable items can only be placed onto an unoccupied **Pedestal** or **Pressure Plate** tile.
-  - To pick up an item from a slot or place a held item onto an empty slot, the player stands on any **cardinally adjacent (`N/S/E/W`) walkable tile** and interacts with that slot.
-  - Because **occupied** Pedestals and Pressure Plates contain a physical object, occupied slots are **not walkable** (`walkable = false`). **Empty** Pedestals and **empty** Pressure Plates **are walkable** (`walkable = true`), allowing the player to walk across empty plinths in narrow hallways and stand directly on empty Pressure Plates to weigh them down with their body.
+- **Adjacent Tile Interaction (`PICK_UP` / `PLACE`):**
+  - Carryable items can be placed onto **any unoccupied `Floor` or `Pressure Plate` tile**—even if that target tile is currently crossed by an active laser beam or watched by a `Stationary Turret` (provided the tile the player stands on is safe).
+  - **Disallowed Placement Tiles:** Items **cannot** be placed onto:
+    - `Item Barrier` tiles (prevents smuggling items across multi-tile barriers by setting them inside the field from one side and picking them up from the other),
+    - `Gate` doorway tiles (prevents undefined states when a gate loses power and closes onto a placed item),
+    - `Exit`, `Wall`, `Window`, or static fixture housings (`Emitter`, `Receiver`, `Turret`), or any tile already occupied by another item.
+  - To pick up an item or place a held item onto an unoccupied `Floor` or `Pressure Plate` tile, the player stands on any **cardinally adjacent (`N/S/E/W`) walkable tile** and interacts with that target tile.
+  - Because **occupied** `Floor` and `Pressure Plate` tiles contain a physical object, occupied tiles are **not walkable** (`walkable = false`). **Unoccupied** `Floor` and `Pressure Plate` tiles **are walkable** (`walkable = true`), allowing the player to stand directly on empty Pressure Plates to weigh them down with their body.
 
 ### 1.3 Link Configuration & Retention UX
-- **Connectors** and **Color Converters** maintain an unordered set of target node IDs (`Set<NodeId>`), where each valid target is an `Emitter`, `Receiver`, or another placed `Connector` / `ColorConverter` that has **Static Architectural Sightline** (Section 3.3) from the placement slot. There is no artificial cap on the number of simultaneous links.
+- **Connectors** and **Color Converters** maintain an unordered set of target node IDs (`Set<NodeId>`), where each valid target is an `Emitter`, `Receiver`, or another placed `Connector` / `ColorConverter` that has **Static Architectural Sightline** (Section 3.3) from the placement tile. There is no artificial cap on the number of simultaneous links.
 - **Jammers** maintain at most one selected target ID (`TargetId?`), where valid targets are any `Gate`, `Turret`, `Emitter`, `Connector`, or `ColorConverter`.
 - **Keep Links by Default:**
   - Picking up a `Connector`, `ColorConverter`, or `Jammer` **retains its previously selected target(s)** in memory by default.
   - While holding the tool, the UI provides:
     1. **Tap-to-Toggle Target:** Tapping any valid target node/device adds or removes it from the held tool's target list.
     2. **One-Tap "Clear Links" Button:** Immediately clears all retained links on the held tool.
-    3. **Live Dotted Preview:** Hovering or selecting a candidate Pedestal/Pressure Plate renders dotted preview rays showing which retained/selected links have unobstructed sightlines, where beams will cross, and which Gates will actuate before committing placement.
-  - If a retained link lacks Static Architectural Sightline (blocked by a permanent solid `Wall`) from the newly chosen placement slot, that specific invalid link is automatically dropped upon placement (or remains inactive). Links aimed across *dynamic* obstacles (`Closed Gate`, `Crate`, `Player Body`, or `Crossing Beam`) **are allowed and retained**, so pre-aimed beams automatically shoot through as soon as the obstacle clears.
+    3. **Live Dotted Drag/Hover Preview:** Sliding or hovering across candidate `Floor` and `Pressure Plate` tiles dynamically projects dotted preview rays from the hovered tile—showing which retained/selected links clear wall corners and windows, where beams will cross, and which Gates will actuate before committing placement.
+  - If a retained link lacks Static Architectural Sightline (blocked by a permanent solid `Wall`) from the newly chosen placement tile, that specific invalid link is automatically dropped upon placement (or remains inactive). Links aimed across *dynamic* obstacles (`Closed Gate`, `Crate`, `Player Body`, or `Crossing Beam`) **are allowed and retained**, so pre-aimed beams automatically shoot through as soon as the obstacle clears.
 
 ---
 
@@ -45,28 +49,27 @@ This document is the authoritative Phase 1 rules specification for **Red Blue Ja
 
 | Element | Grid Footprint | Properties & Rules |
 | :--- | :--- | :--- |
-| **Floor** | `1x1` open | Walkable; transparent to all rays. |
-| **Wall** | `1x1` solid square | Permanently blocks walking, Static Architectural Sightline, lasers, jammers, and turret rays. |
-| **Exit** | `1x1` open | Walkable; reaching this tile completes the puzzle. Transparent to all rays. |
-| **Window** | `1x1` barrier | Blocks player movement (empty-handed or carrying). Completely transparent to lasers, jammer signals, and turret sightlines. |
-| **Item Barrier** | `1x1` field | **Empty-handed player walks freely through**; **player carrying any item is blocked**. Completely transparent to lasers, jammer signals, and turret sightlines. |
-| **Pedestal** | `1x1` snap pad | Walkable when empty; impassable when occupied by a placed item. Accepts any carryable item (`Crate`, `Connector`, `ColorConverter`, `Jammer`). |
-| **Pressure Plate** | `1x1` snap switch | Walkable when empty; impassable when occupied by a placed item. Bound to an output `channelId`. Emits `true` whenever weighted by **(a) the player's body**, **(b) a placed Crate**, or **(c) any placed tool** (tools remain 100% active while weighing down a plate). |
+| **Floor** | `1x1` open | Walkable and **accepts placement of any carryable item** when unoccupied; impassable when occupied by a placed item. Transparent to all rays when unoccupied. |
+| **Wall** | `1x1` solid square | Permanently blocks walking, item placement, Static Architectural Sightline, lasers, jammers, and turret rays. |
+| **Exit** | `1x1` open | Walkable; reaching this tile completes the puzzle. Items cannot be placed here. Transparent to all rays. |
+| **Window** | `1x1` barrier | Blocks player movement (empty-handed or carrying) and item placement. Completely transparent to lasers, jammer signals, and turret sightlines. |
+| **Item Barrier** | `1x1` field | **Empty-handed player walks freely through**; **player carrying any item is blocked**, and **items cannot be placed here**. Completely transparent to lasers, jammer signals, and turret sightlines. |
+| **Pressure Plate** | `1x1` floor switch | Walkable and **accepts placement of any carryable item** when unoccupied; impassable when occupied. Bound to an output `channelId`. Emits `true` whenever weighted by **(a) the player's body**, **(b) a placed Crate**, or **(c) any placed tool** (tools remain 100% active while weighing down a plate). |
 | **Emitter** | `1x1` housing (`r = 0.28`) | Impassable static laser source (`color`: `Red` or `Blue`, `hop = 0`). Connectors/Converters can link to it; a level may also specify `fixedTargets` (e.g., pre-linked to a Receiver across a room from turn 0). Disabled while jammed. |
 | **Receiver** | `1x1` housing (`r = 0.28`) | Impassable color-keyed sensor (`color`: `Red` or `Blue`) bound to an output `channelId`. Emits `true` iff at least one live beam of its matching color reaches its center without being faulted. Cannot be jammed directly. |
-| **Standard Gate** | `1x1` doorway | Bound to a boolean input logic expression (default single channel `c`). **Closed** when input is `false`; **Open** when input is `true` or when **Jammed**. Closed Gates block walking, lasers, turret rays, and jammer rays to objects behind them. |
-| **Inverted Gate** | `1x1` doorway | Normally-open gate: **Open** when input channel is `false` or when **Jammed**; **Closed** when input channel is `true` (and unjammed). |
-| **Dual-Color Gate** | `1x1` doorway | Bound to one Red input channel `c_red` and one Blue input channel `c_blue`. **Open** iff `(c_red && c_blue)` is `true`, or when **Jammed**; otherwise **Closed**. |
-| **Stationary Turret** | `1x1` housing (`r = 0.28`) | Impassable fixture facing a cardinal direction (`N`, `S`, `E`, or `W`). When unjammed, projects a guarded **Watch Line** along its facing cardinal cells until hitting the first `Wall`, `Closed/Faulted Gate`, or `Crate` (passes through `Window` and `ItemBarrier`). The player is forbidden from stepping onto any currently watched cell. |
+| **Standard Gate** | `1x1` doorway | Bound to a boolean input logic expression (default single channel `c`). **Closed** when input is `false`; **Open** when input is `true` or when **Jammed**. Items cannot be placed in Gate doorways. Closed Gates block walking, lasers, turret rays, and jammer rays to objects behind them. |
+| **Inverted Gate** | `1x1` doorway | Normally-open gate: **Open** when input channel is `false` or when **Jammed**; **Closed** when input channel is `true` (and unjammed). Items cannot be placed in Gate doorways. |
+| **Dual-Color Gate** | `1x1` doorway | Bound to one Red input channel `c_red` and one Blue input channel `c_blue`. **Open** iff `(c_red && c_blue)` is `true`, or when **Jammed**; otherwise **Closed**. Items cannot be placed in Gate doorways. |
+| **Stationary Turret** | `1x1` housing (`r = 0.28`) | Impassable fixture facing a cardinal direction (`N`, `S`, `E`, or `W`). When unjammed, projects a guarded **Watch Line** along its facing cardinal cells until hitting the first `Wall`, `Closed/Faulted Gate`, or `Crate` (passes through `Window` and `ItemBarrier`). The player is forbidden from stepping onto any currently watched cell (but may place a Crate/tool onto an adjacent watched `Floor`/`Pressure Plate` cell from a safe adjacent tile). |
 
 ### 2.2 Carryable Tools
 
 | Tool | Obstacle Profile When Placed | Functional Behavior |
 | :--- | :--- | :--- |
-| **Crate** | Solid blocker (`r = 0.38`) | Weighs down Pressure Plates. Blocks lasers, jammer rays, and orthogonal turret watch lines. Cannot be jammed; cannot have tools stacked on top of it. |
-| **Connector** | Tall crystal pylon (`r = 0.28`) | Relays its winning incoming laser color (`Red` or `Blue`) at `h_min + 1` hops along all its configured links. Blocks unrelated third-party lasers passing within `0.28` of its center; does **not** block jammer signals or turret lines (unless placed in a turret's cell, which is impossible since turrets aren't pedestals—wait: does a Connector on a pedestal in front of a Turret block the Turret? **No**, only Walls, Closed Gates, and Crates occlude Turrets, keeping Crate occlusion distinct and essential!). Disabled while jammed. |
-| **Color Converter** | Tall crystal pylon (`r = 0.28`) | Resolves winning incoming laser color by fewest hops exactly like a Connector, then emits the **opposite** color (`Red -> Blue`, `Blue -> Red`) at `h_min + 1` hops along its links. Blocks unrelated third-party lasers (`r = 0.28`); does **not** block jammers or turrets. Disabled while jammed. |
-| **Jammer** | Low-profile tripod (`r = 0.0`) | Aims a wireless jamming signal at one configured target (`Gate`, `Turret`, `Emitter`, `Connector`, or `ColorConverter`). Disables that target while at least one unobstructed straight ray reaches any visible point of the target (Section 3.4). **Does not block laser beams**, other jammers, or turret watch lines. Cannot itself be targeted by another Jammer. |
+| **Crate** | Solid blocker (`r = 0.38`) | Placed on any unoccupied `Floor` or `Pressure Plate`. Weighs down Pressure Plates. Blocks lasers, jammer rays, and orthogonal turret watch lines. Cannot be jammed; cannot have tools stacked on top of it. |
+| **Connector** | Tall crystal pylon (`r = 0.28`) | Placed on any unoccupied `Floor` or `Pressure Plate`. Relays its winning incoming laser color (`Red` or `Blue`) at `h_min + 1` hops along all its configured links. Blocks unrelated third-party lasers passing within `0.28` of its center; does **not** block jammer signals or turret watch lines. Disabled while jammed. |
+| **Color Converter** | Tall crystal pylon (`r = 0.28`) | Placed on any unoccupied `Floor` or `Pressure Plate`. Resolves winning incoming laser color by fewest hops exactly like a Connector, then emits the **opposite** color (`Red -> Blue`, `Blue -> Red`) at `h_min + 1` hops along its links. Blocks unrelated third-party lasers (`r = 0.28`); does **not** block jammers or turrets. Disabled while jammed. |
+| **Jammer** | Low-profile tripod (`r = 0.0`) | Placed on any unoccupied `Floor` or `Pressure Plate`. Aims a wireless jamming signal at one configured target (`Gate`, `Turret`, `Emitter`, `Connector`, or `ColorConverter`). Disables that target while at least one unobstructed straight ray reaches any visible point of the target (Section 3.4). **Does not block laser beams**, other jammers, or turret watch lines. Cannot itself be targeted by another Jammer. |
 
 *(Design Note on Turret Occlusion: Only **Walls**, **Closed/Faulted Gates**, and **Crates** occlude a Turret's watch line. Thin crystal Connectors/Converters and low-profile Jammers do not shield the player from Turret fire, ensuring Crates retain a clear, unique physical-shield role in World 3+.)*
 
@@ -85,7 +88,7 @@ This document is the authoritative Phase 1 rules specification for **Red Blue Ja
   - Placed `Jammer`: radius `0.0` (non-occluding)
 
 ### 3.2 Dynamic Link Normalization
-- When a `Connector` or `ColorConverter` `A` is placed on slot `S_A` and linked to another placed `Connector` or `ColorConverter` `B` on slot `S_B`, the link `{A, B}` is **undirected/symmetric**: linking `A` to `B` establishes the shared optical link between `A` and `B`. If `B` is picked up and moved to another slot `S_B'`, the link `{A, B}` moves with `B` unless cleared or permanently wall-blocked.
+- When a `Connector` or `ColorConverter` `A` is placed on tile `T_A` and linked to another placed `Connector` or `ColorConverter` `B` on tile `T_B`, the link `{A, B}` is **undirected/symmetric**: linking `A` to `B` establishes the shared optical link between `A` and `B`. If `B` is picked up and moved to another tile `T_B'`, the link `{A, B}` moves with `B` unless cleared or permanently wall-blocked.
 
 ### 3.3 Static Architectural Sightline (Link Validity)
 - Node `A` at center `P_A` and Node `B` at center `P_B` (`A != B`) have **Static Architectural Sightline** iff the open segment `P_A -> P_B` (parameter `t in (0, 1)`):
@@ -198,8 +201,8 @@ Iterate `M_{k+1} = Step(M_k)` until `M_m == M_n` for some earlier snapshot `n < 
 - For each unjammed `Stationary Turret` at `(x_T, y_T)` with cardinal direction `(dx, dy)`:
   - Step `s = 1, 2, ...` to cell `(x_T + s*dx, y_T + s*dy)`:
     - Stop immediately upon hitting board edge, `Wall`, `Closed/Faulted Gate`, `Crate`, or another static housing (`Emitter`/`Receiver`/`Turret`).
-    - Mark cell as `turretWatched = true` (passes straight through `Floor`, `Window`, `ItemBarrier`, `Open Gate`, `Pedestal`, `PressurePlate`, and placed `Connector`/`Converter`/`Jammer`).
-- **Turret Movement Constraint:** The player cannot enter any cell with `turretWatched == true`. *(What if a player move on an adjacent slot unblocks a Turret whose watch line now covers the player's current tile? Such a move is **disallowed / self-check**, with a clear red turret-sightline warning preview before committing!)*
+    - Mark cell as `turretWatched = true` (passes straight through `Floor`, `Window`, `ItemBarrier`, `Open Gate`, `PressurePlate`, and placed `Connector`/`Converter`/`Jammer`).
+- **Turret Movement Constraint:** The player cannot enter any cell with `turretWatched == true`. *(What if a player move on an adjacent tile unblocks a Turret whose watch line now covers the player's current tile? Such a move is **disallowed / self-check**, with a clear red turret-sightline warning preview before committing!)*
 
 ---
 
@@ -209,24 +212,23 @@ Iterate `M_{k+1} = Step(M_k)` until `M_m == M_n` for some earlier snapshot `n < 
 
 | Board Element / State | Walk (Empty-Handed) | Walk (Carrying Item) | Place Item Here? | Static Link Aim Across? | Red / Blue Laser Ray | Jammer Signal Across? | Targetable by Jammer? (Effect) | Turret Watch Ray |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Floor (Empty)** | Yes | Yes | No | Yes | Passes | Passes | No | Passes (Marks Watched) |
+| **Floor (Empty)** | Yes | Yes | **Yes** | Yes | Passes | Passes | No | Passes (Marks Watched) |
 | **Wall** | Blocked | Blocked | No | **Blocked** | **Blocked** | **Blocked** | No | **Blocked** |
 | **Exit** | Yes (Wins) | Yes (Wins) | No | Yes | Passes | Passes | No | Passes (Marks Watched) |
 | **Window** | **Blocked** | **Blocked** | No | Yes | Passes | Passes | No | Passes (Marks Watched) |
-| **Item Barrier** | **Yes** | **Blocked** | No | Yes | Passes | Passes | No | Passes (Marks Watched) |
-| **Pedestal (Empty)** | Yes | Yes | **Yes** | Yes | Passes | Passes | No | Passes (Marks Watched) |
+| **Item Barrier** | **Yes** | **Blocked** | **No** | Yes | Passes | Passes | No | Passes (Marks Watched) |
 | **Pressure Plate (Empty)** | Yes *(Activates)* | Yes *(Activates)* | **Yes** | Yes | Passes | Passes | No | Passes (Marks Watched) |
 | **Standard Gate (Closed)** | Blocked | Blocked | No | Yes | **Blocked** | **Blocked** *(behind)* | **Yes -> Forces Open** | **Blocked** |
-| **Standard Gate (Open)** | Yes | Yes | No | Yes | Passes | Passes | **Yes -> Holds Open** | Passes (Marks Watched) |
-| **Inverted Gate (Open)** | Yes | Yes | No | Yes | Passes | Passes | **Yes -> Locks Open** | Passes (Marks Watched) |
+| **Standard Gate (Open)** | Yes | Yes | **No** | Yes | Passes | Passes | **Yes -> Holds Open** | Passes (Marks Watched) |
+| **Inverted Gate (Open)** | Yes | Yes | **No** | Yes | Passes | Passes | **Yes -> Locks Open** | Passes (Marks Watched) |
 | **Inverted Gate (Closed)** | Blocked | Blocked | No | Yes | **Blocked** | **Blocked** *(behind)* | **Yes -> Forces Open** | **Blocked** |
 | **Dual-Color Gate (Closed)** | Blocked | Blocked | No | Yes | **Blocked** | **Blocked** *(behind)* | **Yes -> Forces Open** | **Blocked** |
-| **Dual-Color Gate (Open)** | Yes | Yes | No | Yes | Passes | Passes | **Yes -> Holds Open** | Passes (Marks Watched) |
+| **Dual-Color Gate (Open)** | Yes | Yes | **No** | Yes | Passes | Passes | **Yes -> Holds Open** | Passes (Marks Watched) |
 | **Faulted Gate (Flickering)** | **Blocked** | **Blocked** | No | Yes | **Blocked** | **Blocked** *(behind)* | **Yes -> Forces Open** | **Blocked** |
 | **Emitter (Active / Jammed)** | Blocked | Blocked | No | Blocked *(if 3rd party)* | **Blocked** (`r=0.28`) | **Blocked** (`r=0.28`) | **Yes -> Disables Output** | **Blocked** |
 | **Receiver (Red / Blue)** | Blocked | Blocked | No | Blocked *(if 3rd party)* | **Blocked** (`r=0.28`)* | **Blocked** (`r=0.28`) | No | **Blocked** |
 | **Turret (Active / Jammed)** | Blocked | Blocked | No | Blocked *(if 3rd party)* | **Blocked** (`r=0.28`) | **Blocked** (`r=0.28`) | **Yes -> Disables Watch** | **Blocked** |
-| **Active Turret Watch Tile** | **Forbidden** | **Forbidden** | *(Adj. OK)* | Yes | Passes | Passes | No | — |
+| **Active Turret Watch Tile** | **Forbidden** | **Forbidden** | **Yes** *(if Floor/Plate, from safe adj.)* | Yes | Passes | Passes | No | — |
 | **Placed Crate** | Blocked | Blocked | No | Yes | **Blocked** (`r=0.38`) | **Blocked** (`r=0.38`) | No | **Blocked** *(Shields!)* |
 | **Placed Connector** | Blocked | Blocked | No | Yes | **Blocked** (`r=0.28`)* | Passes | **Yes -> Disables Output** | Passes *(No Shield)* |
 | **Placed Color Converter** | Blocked | Blocked | No | Yes | **Blocked** (`r=0.28`)* | Passes | **Yes -> Disables Output** | Passes *(No Shield)* |
@@ -281,7 +283,7 @@ To make Phase 2's BFS solver **100% sound** (identical solvability to tile-by-ti
 ### 6.1 Walkable Perturbation Zones
 Given a settled board configuration (before moving the player within the current item-placement layout):
 1. Reference the **baseline no-player-interference laser state** (or partition walkable cells by their local perturbation signature):
-   - A cell `c` is **walkable** iff `c` is `Floor`, `Exit`, empty `Pedestal`, empty `PressurePlate`, `Open Gate`, or (`ItemBarrier` when `heldTool == None`), **and** `!turretWatched[c]`.
+   - A cell `c` is **walkable** iff `c` is unoccupied `Floor`, `Exit`, unoccupied `PressurePlate`, `Open Gate`, or (`ItemBarrier` when `heldTool == None`), **and** `!turretWatched[c]`.
    - Define each walkable cell's **Perturbation Signature**:
      - `sig(c) = (isPressurePlate(c) ? c : null, candidateLaserLinksIntersectedByPlayerCircle(c))`
      - *(Using the set of currently active or potentially live candidate optical segments passing within `r_player = 0.30` of `c`'s center guarantees that neither stepping **into** an active beam nor stepping **out of** a currently body-blocked beam ever hides inside a single zone!)*
@@ -293,16 +295,20 @@ Given a settled board configuration (before moving the player within the current
 Each node in the Macro-Action BFS `visited` set is keyed by:
 1. `playerZoneId` (represented canonically by the lexicographically smallest cell `(x_min, y_min)` in the player's current Perturbation Zone)
 2. `heldToolKind` (`None | Crate | Connector | ColorConverter | Jammer`) — *held links are omitted from the solver key because `PLACE` branches over all semantically distinct target configs*
-3. `slotPlacements` (compact packed array over all `Pedestal` + `PressurePlate` slots: `Empty | Crate | Jammer(targetId) | Connector(sortedLinkBitmask) | ColorConverter(sortedLinkBitmask)`)
+3. `placedItems` (sorted compact tuple array over the `2..6` placed items on the board: `(cellIndex, ItemKind, targetOrLinkMask)`—avoiding per-floor-tile sparse overhead)
 4. `settledCircuitSignature` (`nodeOut` colors/hops + `gateOpen` bitmask + `faulted` bitmask, distinguishing bistable latch states!)
 
-### 6.3 Macro-Action Transitions
+### 6.3 Macro-Action Transitions & Free-Floor Equivalence Pruning
 From a settled state `S` with the player in zone `Z`:
 1. **`REACH_EXIT`:** Immediate win if `Exit in Z` (and stepping onto `Exit` settles cleanly with `!turretWatched[Exit]`).
 2. **`ENTER_ZONE(Z_adj)`:** Move across a 4-way boundary between `Z` and an adjacent zone `Z_adj` (e.g. `SafeZone -> BeamZone` for `BODY_BLOCK`, `SafeZone -> PlateZone` for `STAND_ON_PLATE`, or `BeamZone -> SafeZone` after flipping a latch). Re-evaluates board equilibrium at `Z_adj`; rejected if `Z_adj` becomes self-trapped (closed gate on player or turret-watched on player).
-3. **`PICK_UP(slot, standSide)`:** Available when `heldToolKind == None` and `slot` (occupied) has at least one cardinally adjacent cell `c in Adj(slot) ∩ Z` (`<= 4` candidate stand cells). For each such `c`, evaluate post-pickup equilibrium with `playerPos = c` (rejecting `c` if picking up the item exposes `c` to an active Turret watch line), map `c` to its post-pickup zone `Z'_post(c)`, and emit one transition per distinct resulting canonical state. *(Testing each cardinal side `c` preserves puzzles where picking up a weight from a Pressure Plate closes a Gate and separates the room depending on which side of the plate you stood on!)*
-4. **`PLACE(slot, standSide, semanticConfig)`:** Available when `heldToolKind != None` and `slot` (empty) has at least one cardinally adjacent cell `c in Adj(slot) ∩ Z` (`c != slot`). Evaluates post-placement equilibrium for each valid stand side `c` and deduplicates by resulting canonical state.
-   - **Semantic Link Deduplication:** For `Connector` and `ColorConverter`, rather than blindly enumerating all `2^N` subsets of architecturally visible nodes when `N` is large, prune target configs that produce identical settled `(nodeOut, gateOpen, turretWatched)` outcomes or exceed practical link degree bounds (plus always include valid minimal/active subsets), keeping solver branching razor-sharp.
+3. **`PICK_UP(tile, standSide)`:** Available when `heldToolKind == None` and `tile` (occupied `Floor` or `PressurePlate`) has at least one cardinally adjacent cell `c in Adj(tile) ∩ Z` (`<= 4` candidate stand cells). For each such `c`, evaluate post-pickup equilibrium with `playerPos = c` (rejecting `c` if picking up the item exposes `c` to an active Turret watch line), map `c` to its post-pickup zone `Z'_post(c)`, and emit one transition per distinct resulting canonical state. *(Testing each cardinal side `c` preserves puzzles where picking up a weight from a Pressure Plate closes a Gate and separates the room depending on which side of the plate you stood on!)*
+4. **`PLACE(tile, standSide, semanticConfig)`:** Available when `heldToolKind != None` and `tile` (unoccupied `Floor` or `PressurePlate`) has at least one cardinally adjacent cell `c in Adj(tile) ∩ Z` (`c != tile`).
+   - **Placement Equivalence Pruning (Keeping Free-Floor BFS Fast):** Because most empty floor tiles in a chamber behave identically for a given tool drop, the solver prunes dominated/duplicate floor candidates within each zone `Z` (restricted to non-cut-vertex tiles so corridor connectivity is never altered):
+     - **Inactive "Parked" Drop (`Jammer(null)`, unlinked `Connector`/`Converter`, or inactive `Crate`):** Collapse all non-plate, non-ray-intersecting, non-choke `Floor` tiles reachable from `Z` into **1 canonical parking tile** per zone.
+     - **`Jammer(target)`:** Collapse all non-plate, non-choke `Floor` tiles adjacent to `Z` that successfully jam `target` into **1 canonical floor tile per target** (since Jammers have `r = 0.0` and never block beams!).
+     - **`Crate`:** Branch only on `PressurePlate` tiles, `Turret` watch tiles (preferring closest reachable occlusion cell per turret ray), tiles intersecting active/configured laser or jammer segments, plus **1 canonical parking tile**.
+     - **`Connector` / `ColorConverter`:** Group candidate tiles by their `(isPressurePlate, architecturalSightlineMask, settledCircuitSignature)` tuple—and prune target link subsets that produce identical settled equilibria. *(In Phase 2 tests, equivalence-pruned BFS will be cross-checked against unpruned BFS on small validation boards to verify 100% optimality invariance.)*
 
 ### 6.4 Macro-Step Counting Convention (For Level Specs & HUD)
 To ensure `min_macro_steps` / `max_macro_steps` in Phase 3 match human intuition (counting **meaningful puzzle actions** rather than counting a passive hallway walk as multiple steps unless it actively changes board state):
