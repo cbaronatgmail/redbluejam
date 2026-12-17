@@ -146,7 +146,7 @@ Build automated tooling (`packages/rbj_gen`) that synthesizes, stress-tests, and
 
 - **Scope & Key Activities:**
   - **Declarative JSON Level-Spec Format:** Support expressive per-level generation targets:
-    - Structural bounds: grid size, allowed tile/tool palette, `min_macro_steps`, `max_macro_steps`, max pedestals.
+    - Structural bounds: landscape grid size (`W > H`, targeting `11x7`–`12x7` intro, `13x8`–`15x9` standard, and `16x9`–`17x10` hard ceiling so every room fits on a single static phone screen without panning), allowed tile/tool palette, `min_macro_steps`, `max_macro_steps`, max pedestals.
     - Anti-cheese & insight requirements:
       - `all_entities_mandatory: true`
       - `must_reuse: { target, min_times: N }` (forces repositioning a key tool across puzzle phases)
@@ -193,7 +193,8 @@ Validate human fun, pacing, and readability before investing in mobile app polis
 Package the proven puzzle campaign into a tactile, atmospheric iOS and Android experience (`apps/rbj_mobile`).
 
 - **Scope & Key Activities:**
-  - **Touch-First Ergonomics:**
+  - **Touch-First Landscape Ergonomics:**
+    - Landscape-only mobile presentation with a **single-screen, zero-pan/zoom board viewport** (`W > H`) paired with a slim **vertical side-rail HUD** (`Held Tool`, `Clear Links`, `Undo`, `Reset`) to maximize vertical tile height (`~36–52 dp` per cell).
     - Tap-to-walk A* pathfinding with smooth, snappy character movement (and instant-skip on rapid taps).
     - Contextual tap-to-link & tap-to-place pedestal workflow with **live dotted preview lines** showing projected laser paths, beam-crossing interference points, and jammer locks *before* committing a move.
     - **Infinite Undo stack** and one-tap Reset (preserving full move history across app backgrounding).
@@ -229,3 +230,4 @@ All core mechanical decisions have been settled prior to authoring `DESIGN.md`:
    - Tools placed on a **Pressure Plate** both weigh down the plate and actively relay/jam from that tile.
    - The **player's body** temporarily presses down **Pressure Plates** while standing on them and **blocks laser beams** when standing on a beam path, without blocking Jammer signals.
 7. **Link Retention UX:** Picking up a Connector, Color Converter, or Jammer **keeps its existing links/target by default**, paired with a one-tap **Clear Links** button while holding the tool.
+8. **Landscape Single-Screen Grids (`W > H`):** Played exclusively in mobile **landscape** orientation with controls in a slim vertical side rail and zero camera panning. Rooms use wide aspect ratios (`11x7`–`12x7` intro, `13x8`–`15x9` standard, `16x9`–`17x10` max) to keep touch targets chunky and encourage clean left-to-right multi-chamber sightlines.
