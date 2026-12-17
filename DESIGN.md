@@ -18,9 +18,9 @@ This document is the authoritative Phase 1 rules specification for **Red Blue Ja
     - **Large Synthesis Ceiling:** `16 x 9` or `17 x 10` *(hard maximum so touch targets never become cramped)*
 - **Win Condition:** The level is solved immediately when the player reaches the **Exit** tile.
 
-### 1.2 Player Inventory, Transparent Body & Movement
-- **Transparent Player Body:** The player's body **does not block laser beams**, **does not block Jammer rays**, and **does not press Pressure Plates**. Walking across an active laser beam or empty Pressure Plate never disturbs the circuit.
-- **4-Way Cardinal Walking:** The player moves cardinally North (`(0, -1)`), South (`(0, +1)`), East (`(+1, 0)`), or West (`(-1, 0)`). Diagonal movement across corners is disallowed. (On touchscreen UI, tapping any reachable tile walks the shortest valid cardinal A* path.)
+### 1.2 Player Inventory, Optical-Transparent Body & One-Square Movement
+- **Optical-Transparent Body & Live Plate Preview:** The player's body **does not block laser beams** and **does not block Jammer rays**. Standing directly on an unoccupied **Pressure Plate** temporarily activates it while the player remains on that tile (providing instant zero-text feedback and live laser/gate preview); the instant the player steps off, the plate reverts (`false`), so plate-standing adds zero solver state overhead. *(Stepping off a Pressure Plate evaluates destination tile walkability after the player's foot lifts off, preventing an adjacent Inverted Gate from trapping the player on its own plate.)*
+- **One-Square-at-a-Time Cardinal Walking:** When playing, the player **always moves strictly one grid square at a time** along cardinal directions—North (`(0, -1)`), South (`(0, +1)`), East (`(+1, 0)`), or West (`(-1, 0)`). Diagonal movement across corners and teleportation are disallowed. (On touchscreen UI, swiping or tapping an adjacent tile moves 1 square; tapping a farther reachable tile walks square-by-square along the shortest cardinal path.)
 - **Single-Slot Inventory:** The player holds **at most one** carryable item (`Crate`, `Connector`, `ColorConverter`, or `Jammer`) at a time, or is empty-handed (`None`).
 - **Adjacent Tile Interaction (`PICK_UP` / `PLACE`):**
   - Carryable items can be placed onto **any unoccupied `Floor` or `Pressure Plate` tile** (even if crossed by a laser beam).
@@ -58,7 +58,7 @@ To avoid spaghetti floor wires on a dark landscape mobile board, **Receivers** a
 | **Exit** | `1x1` open | Walkable; reaching this tile completes the puzzle. Items cannot be placed here. Transparent to all rays. |
 | **Window** | `1x1` barrier | Blocks player movement (empty-handed or carrying) and item placement. Completely transparent to lasers and jammer signals. |
 | **Item Barrier** | `1x1` field | **Empty-handed player walks freely through**; **player carrying any item is blocked**, and **items cannot be placed here**. Completely transparent to lasers and jammer signals. |
-| **Pressure Plate** | `1x1` floor switch | Walkable and **accepts placement of any carryable item** when unoccupied; impassable when occupied. Displays a shape badge (`● ▲ ■ ◆`). Active (`true`) iff weighted by a placed **Crate** or **any placed tool** (placed tools remain 100% active while holding down the plate; the player's body does **not** trigger Plates). |
+| **Pressure Plate** | `1x1` floor switch | Walkable and **accepts placement of any carryable item** when unoccupied; impassable when occupied. Displays a shape badge (`● ▲ ■ ◆`). Active (`true`) iff weighted by a placed **Crate**, **any placed tool** (placed tools remain 100% active while holding down the plate), or temporarily while the **player stands on it** (live feedback/preview). |
 | **Emitter** | `1x1` housing (`r = 0.18`) | Impassable static laser source (`color`: `Red` or `Blue`, `hop = 0`). Connectors/Converters can link to it; a level may also specify `fixedTargets` (e.g., pre-linked to a Receiver across a room from turn 0). Disabled while jammed. |
 | **Receiver** | `1x1` housing (`r = 0.18`) | Impassable color-keyed sensor (`color`: `Red` or `Blue`) displaying a shape badge (`● ▲ ■ ◆`). Active (`true`) iff at least one live beam of its matching color reaches its center without being faulted. Cannot be jammed directly. |
 | **Standard Gate** | `1x1` doorway | Displays 1 shape badge pip bound to a single Receiver or Pressure Plate `src`. **Closed** when `src` is `false`; **Open** when `src` is `true` or when **Jammed**. Items cannot be placed in Gate doorways. Closed Gates block walking, lasers, and jammer rays to objects behind them. |
@@ -117,7 +117,7 @@ Board evaluation is a pure function `Evaluate(boardLayout) -> BoardEquilibrium` 
 
 ### 4.1 Canonical Boot State (`M_0`)
 Every evaluation starts cleanly from `M_0`:
-1. **Pressure Plates (Static for the evaluation):** Each `PressurePlate` `P` sets `plateActive[P] = P.hasPlacedItem`.
+1. **Pressure Plates (Static for the evaluation):** Each `PressurePlate` `P` sets `plateActive[P] = (P.hasPlacedItem || playerPos == P.pos)`. *(In the Macro-Action BFS solver, `playerPos` is omitted—always `plateActive[P] = P.hasPlacedItem`—since standing on a plate cannot persist once the player steps off toward any other tile or Exit.)*
 2. **Initial `M_0.nodeOut`:** Every placed `Connector` and `ColorConverter` starts `Off` (`Emitters` are evaluated live in Step B/C).
 3. **Initial `M_0.gateOpen`:** Each `Gate` initializes from Pressure Plate inputs alone (`Standard`/`Dual-Color` Gates start `false` unless already satisfied by active Pressure Plates; `Inverted` Gates start `true` unless closed by an active Pressure Plate).
 
@@ -201,7 +201,7 @@ Iterate `M_{k+1} = Step(M_k)` until `M_m == M_n` for some earlier snapshot `n < 
 | **Exit** | Yes (Wins) | Yes (Wins) | No | Yes | Passes | Passes | No |
 | **Window** | **Blocked** | **Blocked** | No | Yes | Passes | Passes | No |
 | **Item Barrier** | **Yes** | **Blocked** | **No** | Yes | Passes | Passes | No |
-| **Pressure Plate (Empty)** | Yes *(No Press)* | Yes *(No Press)* | **Yes** | Yes | Passes | Passes | No |
+| **Pressure Plate (Empty)** | Yes *(Presses while standing)* | Yes *(Presses while standing)* | **Yes** | Yes | Passes | Passes | No |
 | **Standard Gate (Closed)** | Blocked | Blocked | No | Yes | **Blocked** | **Blocked** *(behind)* | **Yes -> Forces Open** |
 | **Standard Gate (Open)** | Yes | Yes | **No** | Yes | Passes | Passes | **Yes -> Holds Open** |
 | **Inverted Gate (Open)** | Yes | Yes | **No** | Yes | Passes | Passes | **Yes -> Locks Open** |
