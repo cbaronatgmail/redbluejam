@@ -1,0 +1,12 @@
+name: rbj_core
+description: Pure Dart stateless rules engine, 2D raycaster, and macro-action BFS solver for Red Blue Jam.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dev_dependencies:
+  lints: ^5.1.1
+  test: ^1.25.0

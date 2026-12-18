@@ -1,0 +1,14 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+*.exe
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated candidate pools
+levels/candidates/
