@@ -65,6 +65,37 @@ void main() {
       await tester.tap(find.byKey(const Key('reset_btn')));
       await tester.pump();
       expect(find.text('Macro 0 / L*=3'), findsOneWidget);
+
+      // Solve again and verify Next button jumps directly to Level 02.
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.byKey(const Key('step_optimal_btn')));
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const Key('next_level_btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('02 · Around the Corner'), findsWidgets);
+    });
+
+    testWidgets(
+        'switching to Levels 03 and 13 is instant via pre-verified cache',
+        (tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await _pumpLoadedInspector(tester);
+
+      await tester.tap(find.text('03 · Split Lanes'));
+      await tester.pumpAndSettle();
+      expect(find.text('PASSED'), findsOneWidget);
+      expect(find.textContaining('Optimal L* = 5'), findsOneWidget);
+
+      final lvl13 = find.text('13 · Split Spectrum');
+      await tester.ensureVisible(lvl13);
+      await tester.tap(lvl13);
+      await tester.pumpAndSettle();
+      expect(find.text('PASSED'), findsOneWidget);
+      expect(find.textContaining('Optimal L* = 5'), findsOneWidget);
     });
 
     testWidgets('level switching, triage tagging, live edit mode, and pruner', (

@@ -7,6 +7,38 @@
       "world": 1,
       "subtitle": "Link Red Emitter through the Window to unlock Exit",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r1",
+          "passed": true,
+          "detail": "Unsolvable with receiver r1 disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (3 -> 1)"
+        },
+        {
+          "name": "mandatory_window:(5, 2)",
+          "passed": true,
+          "detail": "Window (5, 2) needed for sightline AND blocks shortcut (1 < 3)"
+        }
+      ],
       "spec": {
         "id": "vs_01",
         "world": 1,
@@ -44,6 +76,43 @@
       "world": 1,
       "subtitle": "Chain two Connectors around a solid divider wall",
       "optimalSteps": 5,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=5 (expected [5, 7])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_item:c2",
+          "passed": true,
+          "detail": "Unsolvable without c2 (connector)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r1",
+          "passed": true,
+          "detail": "Unsolvable with receiver r1 disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (5 -> 1)"
+        },
+        {
+          "name": "mandatory_window:(7, 4)",
+          "passed": true,
+          "detail": "Window (7, 4) needed for sightline AND blocks shortcut (1 < 5)"
+        }
+      ],
       "spec": {
         "id": "vs_02",
         "world": 1,
@@ -81,6 +150,48 @@
       "world": 1,
       "subtitle": "Route Red North and Blue South without crossing streams",
       "optimalSteps": 5,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=5 (expected [5, 7])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_item:c2",
+          "passed": true,
+          "detail": "Unsolvable without c2 (connector)"
+        },
+        {
+          "name": "mandatory_emitter:eb",
+          "passed": true,
+          "detail": "Unsolvable without emitter eb"
+        },
+        {
+          "name": "mandatory_emitter:er",
+          "passed": true,
+          "detail": "Unsolvable without emitter er"
+        },
+        {
+          "name": "mandatory_receiver:rb",
+          "passed": true,
+          "detail": "Unsolvable with receiver rb disabled"
+        },
+        {
+          "name": "mandatory_receiver:rr",
+          "passed": true,
+          "detail": "Unsolvable with receiver rr disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (5 -> 1)"
+        }
+      ],
       "spec": {
         "id": "vs_03",
         "world": 1,
@@ -118,6 +229,48 @@
       "world": 1,
       "subtitle": "Find the one floor tile that links one Emitter to two Receivers",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r1",
+          "passed": true,
+          "detail": "Unsolvable with receiver r1 disabled"
+        },
+        {
+          "name": "mandatory_receiver:r2",
+          "passed": true,
+          "detail": "Unsolvable with receiver r2 disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (3 -> 1)"
+        },
+        {
+          "name": "mandatory_window:(5, 2)",
+          "passed": true,
+          "detail": "Window (5, 2) needed for sightline AND blocks shortcut (1 < 3)"
+        },
+        {
+          "name": "mandatory_window:(5, 4)",
+          "passed": true,
+          "detail": "Window (5, 4) needed for sightline AND blocks shortcut (1 < 3)"
+        }
+      ],
       "spec": {
         "id": "vs_04",
         "world": 1,
@@ -155,6 +308,18 @@
       "world": 2,
       "subtitle": "Aim the Jammer through the Window to force the Exit Gate open",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "must_use_jammer",
+          "passed": true,
+          "detail": "Unsolvable without active Jammer"
+        }
+      ],
       "spec": {
         "id": "vs_05",
         "world": 2,
@@ -193,6 +358,18 @@
       "world": 2,
       "subtitle": "Jam the interfering Blue Emitter so the Red beam opens the distant Gate",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "must_use_jammer",
+          "passed": true,
+          "detail": "Unsolvable without active Jammer"
+        }
+      ],
       "spec": {
         "id": "vs_06",
         "world": 2,
@@ -231,6 +408,58 @@
       "world": 2,
       "subtitle": "Jam the first Gate, carry the Connector through, and thread both Windows",
       "optimalSteps": 5,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=5 (expected [5, 7])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_item:j1",
+          "passed": true,
+          "detail": "Unsolvable without j1 (jammer)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r1",
+          "passed": true,
+          "detail": "Unsolvable with receiver r1 disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (5 -> 3)"
+        },
+        {
+          "name": "mandatory_gate:g2",
+          "passed": true,
+          "detail": "Bypassing gate g2 collapses L* (5 -> 3)"
+        },
+        {
+          "name": "mandatory_window:(3, 2)",
+          "passed": true,
+          "detail": "Window (3, 2) needed for sightline AND blocks shortcut (3 < 5)"
+        },
+        {
+          "name": "mandatory_window:(7, 4)",
+          "passed": true,
+          "detail": "Window (7, 4) needed for sightline AND blocks shortcut (3 < 5)"
+        },
+        {
+          "name": "must_use_jammer",
+          "passed": true,
+          "detail": "Unsolvable without active Jammer"
+        }
+      ],
       "spec": {
         "id": "vs_07",
         "world": 2,
@@ -269,6 +498,18 @@
       "world": 2,
       "subtitle": "Use two Jammers in sequence to breach two locked chambers",
       "optimalSteps": 5,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=5 (expected [5, 7])"
+        },
+        {
+          "name": "must_use_jammer",
+          "passed": true,
+          "detail": "Unsolvable without active Jammer"
+        }
+      ],
       "spec": {
         "id": "vs_08",
         "world": 2,
@@ -307,6 +548,23 @@
       "world": 3,
       "subtitle": "Block the Red laser with a Crate, then cross the Item Barrier empty-handed",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "must_traverse_barrier_empty",
+          "passed": true,
+          "detail": "Unsolvable without walking empty-handed through ItemBarrier"
+        },
+        {
+          "name": "must_occlude_beam_with_crate",
+          "passed": true,
+          "detail": "Unsolvable without occluding a ray using a Crate"
+        }
+      ],
       "spec": {
         "id": "vs_09",
         "world": 3,
@@ -346,6 +604,13 @@
       "world": 3,
       "subtitle": "Step through first, lift the Crate from the far side, and weigh down the Exit plate",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        }
+      ],
       "spec": {
         "id": "vs_10",
         "world": 3,
@@ -383,6 +648,68 @@
       "world": 3,
       "subtitle": "Cross empty-handed, unlock the side gate for the Crate, then retarget the Connector",
       "optimalSteps": 7,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=7 (expected [7, 9])"
+        },
+        {
+          "name": "mandatory_item:b1",
+          "passed": true,
+          "detail": "Unsolvable without b1 (crate)"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r_exit",
+          "passed": true,
+          "detail": "Unsolvable with receiver r_exit disabled"
+        },
+        {
+          "name": "mandatory_receiver:r_side",
+          "passed": true,
+          "detail": "Unsolvable with receiver r_side disabled"
+        },
+        {
+          "name": "mandatory_plate:p1",
+          "passed": true,
+          "detail": "Unsolvable without plate p1"
+        },
+        {
+          "name": "mandatory_gate:g_exit",
+          "passed": true,
+          "detail": "Bypassing gate g_exit collapses L* (7 -> 1)"
+        },
+        {
+          "name": "mandatory_gate:g_side",
+          "passed": true,
+          "detail": "Bypassing gate g_side collapses L* (7 -> 5)"
+        },
+        {
+          "name": "mandatory_item_barriers",
+          "passed": true,
+          "detail": "ItemBarriers enforce empty-handed crossing AND block carrying shortcuts"
+        },
+        {
+          "name": "must_traverse_barrier_empty",
+          "passed": true,
+          "detail": "Unsolvable without walking empty-handed through ItemBarrier"
+        },
+        {
+          "name": "must_reuse:connector>=2",
+          "passed": true,
+          "detail": "Unsolvable without placing connector >= 2 times"
+        }
+      ],
       "spec": {
         "id": "vs_11",
         "world": 3,
@@ -427,6 +754,48 @@
       "world": 4,
       "subtitle": "Invert a Red beam into Blue using the Color Converter",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "mandatory_item:v1",
+          "passed": true,
+          "detail": "Unsolvable without v1 (colorConverter)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r1",
+          "passed": true,
+          "detail": "Unsolvable with receiver r1 disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (3 -> 1)"
+        },
+        {
+          "name": "mandatory_window:(6, 2)",
+          "passed": true,
+          "detail": "Window (6, 2) needed for sightline AND blocks shortcut (1 < 3)"
+        },
+        {
+          "name": "must_use_converter",
+          "passed": true,
+          "detail": "Unsolvable without active ColorConverter"
+        },
+        {
+          "name": "must_switch_color",
+          "passed": true,
+          "detail": "Unsolvable without switching laser color"
+        }
+      ],
       "spec": {
         "id": "vs_12",
         "world": 4,
@@ -466,6 +835,63 @@
       "world": 4,
       "subtitle": "Feed BOTH Red and Blue receivers from a single Red Emitter without crossing",
       "optimalSteps": 5,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=5 (expected [5, 7])"
+        },
+        {
+          "name": "mandatory_item:c1",
+          "passed": true,
+          "detail": "Unsolvable without c1 (connector)"
+        },
+        {
+          "name": "mandatory_item:v1",
+          "passed": true,
+          "detail": "Unsolvable without v1 (colorConverter)"
+        },
+        {
+          "name": "mandatory_emitter:e1",
+          "passed": true,
+          "detail": "Unsolvable without emitter e1"
+        },
+        {
+          "name": "mandatory_receiver:r_blue",
+          "passed": true,
+          "detail": "Unsolvable with receiver r_blue disabled"
+        },
+        {
+          "name": "mandatory_receiver:r_red",
+          "passed": true,
+          "detail": "Unsolvable with receiver r_red disabled"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (5 -> 1)"
+        },
+        {
+          "name": "mandatory_window:(6, 2)",
+          "passed": true,
+          "detail": "Window (6, 2) needed for sightline AND blocks shortcut (1 < 5)"
+        },
+        {
+          "name": "mandatory_window:(6, 4)",
+          "passed": true,
+          "detail": "Window (6, 4) needed for sightline AND blocks shortcut (1 < 5)"
+        },
+        {
+          "name": "must_use_converter",
+          "passed": true,
+          "detail": "Unsolvable without active ColorConverter"
+        },
+        {
+          "name": "must_switch_color",
+          "passed": true,
+          "detail": "Unsolvable without switching laser color"
+        }
+      ],
       "spec": {
         "id": "vs_13",
         "world": 4,
@@ -505,6 +931,18 @@
       "world": 4,
       "subtitle": "Overpower a 2-hop Blue chain with a shorter 1-hop Red feed",
       "optimalSteps": 3,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=3 (expected [3, 5])"
+        },
+        {
+          "name": "must_win_hop_priority",
+          "passed": true,
+          "detail": "Unsolvable without winning a Red-vs-Blue hop-count clash"
+        }
+      ],
       "spec": {
         "id": "vs_14",
         "world": 4,
@@ -543,6 +981,28 @@
       "world": 4,
       "subtitle": "Jam Gate 1, secure it with the Crate, then disconnect & reuse the Jammer on Gate 2",
       "optimalSteps": 7,
+      "verifiedChecks": [
+        {
+          "name": "pass1_step_bounds",
+          "passed": true,
+          "detail": "L*=7 (expected [7, 9])"
+        },
+        {
+          "name": "must_use_jammer",
+          "passed": true,
+          "detail": "Unsolvable without active Jammer"
+        },
+        {
+          "name": "must_reuse:jammer>=2",
+          "passed": true,
+          "detail": "Unsolvable without placing jammer >= 2 times"
+        },
+        {
+          "name": "must_disconnect:jammer->g1",
+          "passed": true,
+          "detail": "Unsolvable without disconnecting jammer->g1"
+        }
+      ],
       "spec": {
         "id": "vs_15",
         "world": 4,

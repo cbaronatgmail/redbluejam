@@ -66,6 +66,18 @@ final class MacroSolver {
       }
     }
 
+    if (_isProvablyUnsolvableByStaticGates(level, startState)) {
+      stopwatch.stop();
+      return SolveResult(
+        solvable: false,
+        hitStateLimit: false,
+        optimalSteps: -1,
+        actions: const [],
+        exploredStates: 0,
+        elapsedMicros: stopwatch.elapsedMicroseconds,
+      );
+    }
+
     final visited = <String>{};
     final startKey = _canonicalKey(
       level: level,
@@ -1010,6 +1022,97 @@ final class MacroSolver {
       if (d.dx == dx && d.dy == dy) return d;
     }
     throw StateError('Non-cardinal step from $a to $b');
+  }
+
+  /// Sound static impossibility check: if a `standard` or `dualColor` Gate
+  /// cannot possibly open (no Jammer exists AND one of its required Receivers
+  /// needs a laser color that cannot be produced by any Emitter/Converter, or
+  /// a required Pressure Plate exists with zero carryable items) and those
+  /// permanently closed Gates disconnect the player from Exit, BFS can exit
+  /// immediately with 0 states explored.
+  static bool _isProvablyUnsolvableByStaticGates(
+    LevelDefinition level,
+    BoardState state,
+  ) {
+    if (level.gates.isEmpty) return false;
+    final hasJammer = state.placedItems.any((i) => i.kind == ToolKind.jammer) ||
+        state.heldItem?.kind == ToolKind.jammer;
+    if (hasJammer) return false;
+
+    final hasRedEmitter = level.emitters.any((e) => e.color == LaserColor.red);
+    final hasBlueEmitter =
+        level.emitters.any((e) => e.color == LaserColor.blue);
+    final hasConverter =
+        state.placedItems.any((i) => i.kind == ToolKind.colorConverter) ||
+            state.heldItem?.kind == ToolKind.colorConverter;
+    final hasAnyCarryable =
+        state.placedItems.isNotEmpty || state.heldItem != null;
+
+    final canProduceRed = hasRedEmitter || (hasBlueEmitter && hasConverter);
+    final canProduceBlue = hasBlueEmitter || (hasRedEmitter && hasConverter);
+
+    bool sourceImpossible(String sourceId) {
+      final receiver = level.receiverById(sourceId);
+      if (receiver != null) {
+        return receiver.color == LaserColor.red
+            ? !canProduceRed
+            : !canProduceBlue;
+      }
+      final plate = level.plateById(sourceId);
+      if (plate != null) {
+        return !hasAnyCarryable;
+      }
+      return false;
+    }
+
+    final permanentlyClosedGateIndices = <int>{};
+    for (final gate in level.gates) {
+      if (gate.kind == GateKind.inverted) continue;
+      final impossible = sourceImpossible(gate.primarySourceId) ||
+          (gate.secondarySourceId != null &&
+              sourceImpossible(gate.secondarySourceId!));
+      if (impossible) {
+        permanentlyClosedGateIndices.add(level.indexOf(gate.pos));
+      }
+    }
+    if (permanentlyClosedGateIndices.isEmpty) return false;
+
+    // Optimistically flood-fill treating all other gates & item barriers as passable.
+    final startIdx = level.indexOf(state.playerPos);
+    final exitIdx = level.indexOf(level.exitPos);
+    final seen = <int>{startIdx};
+    final q = Queue<int>()..add(startIdx);
+    while (q.isNotEmpty) {
+      final curr = q.removeFirst();
+      if (curr == exitIdx) return false;
+      final cx = curr % level.width;
+      final cy = curr ~/ level.width;
+      for (final dir in Direction.values) {
+        final nx = cx + dir.dx;
+        final ny = cy + dir.dy;
+        if (nx < 0 || nx >= level.width || ny < 0 || ny >= level.height) {
+          continue;
+        }
+        final nIdx = ny * level.width + nx;
+        if (!seen.add(nIdx)) continue;
+        final tile = level.tileAtIndex(nIdx);
+        final passable = switch (tile) {
+          TileKind.floor ||
+          TileKind.pressurePlate ||
+          TileKind.itemBarrier ||
+          TileKind.exit =>
+            true,
+          TileKind.gate => !permanentlyClosedGateIndices.contains(nIdx),
+          TileKind.wall ||
+          TileKind.window ||
+          TileKind.emitter ||
+          TileKind.receiver =>
+            false,
+        };
+        if (passable) q.add(nIdx);
+      }
+    }
+    return true;
   }
 }
 

@@ -90,8 +90,21 @@ class InspectorViewModel extends ChangeNotifier {
   bool _isGenerating = false;
   bool get isGenerating => _isGenerating;
 
+  bool _isVerifying = false;
+  bool get isVerifying => _isVerifying;
+
+  bool get isTwoPassPending {
+    final entry = currentEntry;
+    if (entry == null) return false;
+    return entry.isEdited && entry.cachedReport == null;
+  }
+
+  bool get hasNextLevel =>
+      _entries.isNotEmpty && _selectedIndex < _entries.length - 1;
+
   // Step-by-step walk animation timer for tap-to-walk cardinal movement.
   Timer? _walkTimer;
+  Direction _facing = Direction.east;
   int _solverStepCursor = 0;
   List<MicroStep>? _cachedOptimalMicroSteps;
   int _genCounter = 0;
@@ -121,9 +134,14 @@ class InspectorViewModel extends ChangeNotifier {
     _cancelWalk();
     _selectedIndex = index;
     _brush = EditorBrush.play;
-    _resetBoardForCurrentLevel(reverify: true);
+    _resetBoardForCurrentLevel(refreshSolver: true);
     _statusToast = null;
     notifyListeners();
+  }
+
+  void nextLevel() {
+    if (!hasNextLevel) return;
+    selectLevel(_selectedIndex + 1);
   }
 
   void setBrush(EditorBrush newBrush) {
@@ -136,7 +154,7 @@ class InspectorViewModel extends ChangeNotifier {
 
   void resetLevel() {
     _cancelWalk();
-    _resetBoardForCurrentLevel(reverify: false);
+    _resetBoardForCurrentLevel(refreshSolver: false);
     _statusToast = 'Level reset';
     notifyListeners();
   }
@@ -177,6 +195,7 @@ class InspectorViewModel extends ChangeNotifier {
   void moveDirection(Direction dir) {
     if (currentEntry == null || isEditing) return;
     _cancelWalk();
+    _facing = dir;
     final level = currentEntry!.level;
     final outcome = GameRules.stepCardinal(level, _boardState, dir);
     if (!outcome.isOk) {
@@ -195,6 +214,52 @@ class InspectorViewModel extends ChangeNotifier {
       _statusToast = null;
     }
     _recomputeHoverPreview();
+    notifyListeners();
+  }
+
+  /// Keyboard interact (`E` / `Enter`): picks up an adjacent item when
+  /// empty-handed, or places the held item onto the hovered / faced / first
+  /// adjacent valid Floor or Pressure Plate.
+  void interactAdjacent() {
+    if (currentEntry == null || isEditing) return;
+    _cancelWalk();
+    final level = currentEntry!.level;
+    final pos = _boardState.playerPos;
+
+    if (!_boardState.isHoldingItem) {
+      final preferred = pos.step(_facing);
+      if (level.inBounds(preferred) && _boardState.itemAt(preferred) != null) {
+        _commitPickUp(preferred);
+        return;
+      }
+      for (final n in pos.cardinalNeighbors) {
+        if (level.inBounds(n) && _boardState.itemAt(n) != null) {
+          _commitPickUp(n);
+          return;
+        }
+      }
+      _statusToast =
+          'No item adjacent to pick up — click an item or walk next to one';
+      notifyListeners();
+      return;
+    }
+
+    // Holding an item: try hovered adjacent tile, then faced tile, then any valid neighbor.
+    final candidates = <GridPos>[
+      if (_hoverTile != null && pos.isCardinallyAdjacentTo(_hoverTile!))
+        _hoverTile!,
+      pos.step(_facing),
+      ...pos.cardinalNeighbors,
+    ];
+    for (final c in candidates) {
+      if (!level.inBounds(c)) continue;
+      if (level.tileAt(c).allowsItemPlacement &&
+          _boardState.itemAt(c) == null) {
+        _commitPlace(c);
+        return;
+      }
+    }
+    _statusToast = 'No empty adjacent Floor or Pressure Plate to place item';
     notifyListeners();
   }
 
@@ -288,7 +353,7 @@ class InspectorViewModel extends ChangeNotifier {
 
     // If user moved manually off the optimal trace, cleanly reset before stepping.
     if (_solverStepCursor == 0 && _microSteps > 0) {
-      _resetBoardForCurrentLevel(reverify: false);
+      _resetBoardForCurrentLevel(refreshSolver: false);
     }
 
     final steps = _cachedOptimalMicroSteps!;
@@ -337,6 +402,35 @@ class InspectorViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Runs full Pass 1 + Pass 2 counterfactual verification on demand (yields a
+  /// frame first so the UI spinner renders smoothly on Web).
+  Future<void> runFullVerification() async {
+    final entry = currentEntry;
+    if (entry == null || _isVerifying) return;
+    _cancelWalk();
+    _isVerifying = true;
+    _statusToast = 'Running Two-Pass Necessity Verification...';
+    notifyListeners();
+
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    try {
+      final report = NecessityVerifier.verify(
+        entry.level,
+        entry.spec,
+        maxStatesPerPass: 60000,
+      );
+      _entries[_selectedIndex] = entry.copyWith(cachedReport: report);
+      _verificationReport = report;
+      _cachedOptimalMicroSteps = null;
+      _statusToast = report.passed
+          ? 'Two-Pass PASSED (${report.passedCount}/${report.totalChecks} checks, L*=${report.optimalSteps})'
+          : 'Two-Pass FAILED (${report.failures.length} issue(s) found)';
+    } finally {
+      _isVerifying = false;
+      notifyListeners();
+    }
+  }
+
   /// Runs the automated Clutter Pruner on the currently selected level.
   void pruneCurrentLevel() {
     final entry = currentEntry;
@@ -348,8 +442,11 @@ class InspectorViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    _entries[_selectedIndex] = entry.copyWith(level: res.level);
-    _resetBoardForCurrentLevel(reverify: false);
+    _entries[_selectedIndex] = entry.copyWith(
+      level: res.level,
+      cachedReport: res.report,
+    );
+    _resetBoardForCurrentLevel(refreshSolver: false);
     _verificationReport = res.report;
     _cachedOptimalMicroSteps = null;
     _statusToast = res.totalPruned == 0
@@ -399,6 +496,7 @@ class InspectorViewModel extends ChangeNotifier {
           level: winner.level,
           spec: genSpec,
           isGenerated: true,
+          cachedReport: winner.report,
         );
         _entries.add(newEntry);
         selectLevel(_entries.length - 1);
@@ -572,9 +670,14 @@ class InspectorViewModel extends ChangeNotifier {
         updated = LevelTransforms.replaceTile(level, pos, targetKind);
       }
 
-      _entries[_selectedIndex] = entry.copyWith(level: updated);
-      _resetBoardForCurrentLevel(reverify: true);
-      _statusToast = 'Edited $pos -> ${_brush.name} (re-verified live)';
+      _entries[_selectedIndex] = entry.copyWith(
+        level: updated,
+        isEdited: true,
+        clearCachedReport: true,
+      );
+      _resetBoardForCurrentLevel(refreshSolver: true);
+      _statusToast =
+          'Edited $pos -> ${_brush.name} (Pass 1 updated — click Run Two-Pass for anti-cheese audit)';
       notifyListeners();
     } on ArgumentError catch (e) {
       _statusToast = 'Edit rejected: ${e.message}';
@@ -780,7 +883,7 @@ class InspectorViewModel extends ChangeNotifier {
     );
   }
 
-  void _resetBoardForCurrentLevel({required bool reverify}) {
+  void _resetBoardForCurrentLevel({required bool refreshSolver}) {
     final entry = currentEntry!;
     _boardState = BoardState.initial(entry.level);
     _equilibrium = BoardEvaluator.evaluate(
@@ -795,12 +898,59 @@ class InspectorViewModel extends ChangeNotifier {
     _cachedOptimalMicroSteps = null;
     _hoverTile = null;
     _previewEquilibrium = null;
-    if (reverify) {
-      _verificationReport = NecessityVerifier.verify(
-        entry.level,
-        entry.spec,
-        maxStatesPerPass: 60000,
-      );
+    if (refreshSolver) {
+      if (entry.cachedReport != null) {
+        _verificationReport = entry.cachedReport;
+      } else {
+        // Fast Pass 1 only (<30ms even on Flutter Web debug JS) so switching
+        // levels or editing tiles never freezes the UI thread!
+        final pass1 = MacroSolver.solve(
+          entry.level,
+          options: SolverOptions(
+            maxExploredStates: 40000,
+            maxMacroSteps: entry.spec.maxMacroSteps,
+          ),
+        );
+        if (!entry.isEdited &&
+            entry.preverifiedChecks != null &&
+            pass1.solvable) {
+          final report = VerificationReport(
+            passed: entry.preverifiedChecks!.every((c) => c.passed),
+            solvable: true,
+            optimalSteps: pass1.optimalSteps,
+            pass1Result: pass1,
+            checks: entry.preverifiedChecks!,
+          );
+          _entries[_selectedIndex] = entry.copyWith(cachedReport: report);
+          _verificationReport = report;
+        } else {
+          final inBounds = pass1.solvable &&
+              pass1.optimalSteps >= entry.spec.minMacroSteps &&
+              pass1.optimalSteps <= entry.spec.maxMacroSteps;
+          _verificationReport = VerificationReport(
+            passed: inBounds,
+            solvable: pass1.solvable,
+            optimalSteps: pass1.solvable ? pass1.optimalSteps : -1,
+            pass1Result: pass1,
+            checks: [
+              if (!pass1.solvable)
+                CheckResult(
+                  name: 'pass1_solvable',
+                  passed: false,
+                  detail:
+                      'Unsolvable within <= ${entry.spec.maxMacroSteps} macro steps',
+                )
+              else
+                CheckResult(
+                  name: 'pass1_step_bounds',
+                  passed: inBounds,
+                  detail:
+                      'L*=${pass1.optimalSteps} (expected [${entry.spec.minMacroSteps}, ${entry.spec.maxMacroSteps}])',
+                ),
+            ],
+          );
+        }
+      }
     }
   }
 

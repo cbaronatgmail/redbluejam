@@ -1169,6 +1169,14 @@ void main() {
       'world': entry.world,
       'subtitle': entry.subtitle,
       'optimalSteps': report.optimalSteps,
+      'verifiedChecks': [
+        for (final c in report.checks)
+          {
+            'name': c.name,
+            'passed': c.passed,
+            'detail': c.detail,
+          },
+      ],
       'spec': entry.spec.toJson(),
     });
   }

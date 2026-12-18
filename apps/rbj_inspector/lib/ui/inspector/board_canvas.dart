@@ -50,25 +50,29 @@ class BoardCanvas extends StatelessWidget {
       builder: (context, constraints) {
         final size = constraints.biggest;
         return MouseRegion(
+          cursor: SystemMouseCursors.click,
           onHover: (ev) => onHoverTile(_offsetToGrid(ev.localPosition, size)),
           onExit: (_) => onHoverTile(null),
-          child: GestureDetector(
+          child: Listener(
             behavior: HitTestBehavior.opaque,
-            onTapDown: (details) {
-              final pos = _offsetToGrid(details.localPosition, size);
-              if (pos != null) onTapTile(pos);
+            onPointerMove: (ev) {
+              onHoverTile(_offsetToGrid(ev.localPosition, size));
             },
-            onPanUpdate: (details) {
-              onHoverTile(_offsetToGrid(details.localPosition, size));
-            },
-            child: CustomPaint(
-              size: size,
-              painter: _BoardPainter(
-                level: level,
-                boardState: boardState,
-                equilibrium: equilibrium,
-                hoverTile: hoverTile,
-                previewEquilibrium: previewEquilibrium,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapUp: (details) {
+                final pos = _offsetToGrid(details.localPosition, size);
+                if (pos != null) onTapTile(pos);
+              },
+              child: CustomPaint(
+                size: size,
+                painter: _BoardPainter(
+                  level: level,
+                  boardState: boardState,
+                  equilibrium: equilibrium,
+                  hoverTile: hoverTile,
+                  previewEquilibrium: previewEquilibrium,
+                ),
               ),
             ),
           ),

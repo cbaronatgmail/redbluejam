@@ -22,7 +22,12 @@ final class InspectorLevelEntry {
     required this.spec,
     this.triage = TriageTag.unreviewed,
     this.isGenerated = false,
-  });
+    List<CheckResult>? preverifiedChecks,
+    this.cachedReport,
+    this.isEdited = false,
+  }) : preverifiedChecks = preverifiedChecks == null
+            ? null
+            : List<CheckResult>.unmodifiable(preverifiedChecks);
 
   final String fileName;
   final int world;
@@ -31,11 +36,17 @@ final class InspectorLevelEntry {
   final LevelSpec spec;
   final TriageTag triage;
   final bool isGenerated;
+  final List<CheckResult>? preverifiedChecks;
+  final VerificationReport? cachedReport;
+  final bool isEdited;
 
   InspectorLevelEntry copyWith({
     LevelDefinition? level,
     TriageTag? triage,
     String? subtitle,
+    VerificationReport? cachedReport,
+    bool clearCachedReport = false,
+    bool? isEdited,
   }) =>
       InspectorLevelEntry(
         fileName: fileName,
@@ -45,6 +56,10 @@ final class InspectorLevelEntry {
         spec: spec,
         triage: triage ?? this.triage,
         isGenerated: isGenerated,
+        preverifiedChecks: isEdited == true ? null : preverifiedChecks,
+        cachedReport:
+            clearCachedReport ? null : (cachedReport ?? this.cachedReport),
+        isEdited: isEdited ?? this.isEdited,
       );
 }
 
@@ -69,6 +84,17 @@ class VerticalSliceRepository {
       final world = (item['world'] as num).toInt();
       final subtitle = (item['subtitle'] as String?) ?? '';
       final spec = LevelSpec.fromJson(item['spec'] as Map<String, Object?>);
+      final rawChecks = item['verifiedChecks'] as List<Object?>?;
+      final preverifiedChecks = rawChecks == null
+          ? null
+          : [
+              for (final c in rawChecks)
+                CheckResult(
+                  name: (c as Map<String, Object?>)['name'] as String,
+                  passed: c['passed'] as bool,
+                  detail: c['detail'] as String,
+                ),
+            ];
       final levelRaw = await assetBundle.loadString(
         'assets/vertical_slice/$file',
       );
@@ -80,6 +106,7 @@ class VerticalSliceRepository {
           subtitle: subtitle,
           level: level,
           spec: spec,
+          preverifiedChecks: preverifiedChecks,
         ),
       );
     }

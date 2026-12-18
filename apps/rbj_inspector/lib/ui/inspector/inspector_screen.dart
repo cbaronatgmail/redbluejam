@@ -83,6 +83,10 @@ class _InspectorScreenState extends State<InspectorScreen> {
             const SingleActivator(LogicalKeyboardKey.keyZ): _vm.undo,
             const SingleActivator(LogicalKeyboardKey.keyR): _vm.resetLevel,
             const SingleActivator(LogicalKeyboardKey.keyC): _vm.clearHeldLinks,
+            const SingleActivator(LogicalKeyboardKey.keyE):
+                _vm.interactAdjacent,
+            const SingleActivator(LogicalKeyboardKey.enter):
+                _vm.interactAdjacent,
             const SingleActivator(LogicalKeyboardKey.space):
                 _vm.stepOptimalSolution,
             const SingleActivator(LogicalKeyboardKey.digit1): () =>
@@ -400,13 +404,30 @@ class _CenterPlayStage extends StatelessWidget {
                         label: 'EDIT: ${vm.brush.name.toUpperCase()}',
                         color: const Color(0xFFFF9F1C),
                       ),
-                    if (vm.isSolved)
+                    if (vm.isSolved) ...[
                       const _StatusChip(
                         key: Key('solved_badge'),
                         label: 'SOLVED',
                         color: Color(0xFF2EE59D),
                         solid: true,
                       ),
+                      if (vm.hasNextLevel)
+                        FilledButton.icon(
+                          key: const Key('next_level_btn'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF2EE59D),
+                            foregroundColor: const Color(0xFF0B0E14),
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                          ),
+                          onPressed: vm.nextLevel,
+                          icon: const Icon(Icons.arrow_forward, size: 15),
+                          label: const Text('Next'),
+                        ),
+                    ],
                   ],
                 ),
               ],
@@ -489,7 +510,7 @@ class _CenterPlayStage extends StatelessWidget {
                   label: const Text('Step Optimal [Space]'),
                 ),
                 const Text(
-                  'WASD / Arrows: 1-square walk · Click: walk / pick / link / place',
+                  'WASD/Arrows: walk · E: pick/place · Click: walk / pick / link / place',
                   style: TextStyle(fontSize: 11, color: Color(0xFF7B89A6)),
                 ),
               ],
@@ -548,7 +569,32 @@ class _DesignerHudRail extends StatelessWidget {
           const _SectionTitle('TWO-PASS NECESSITY VERIFIER'),
           const SizedBox(height: 8),
           if (report != null) ...[
-            _VerificationSummaryCard(report: report),
+            _VerificationSummaryCard(
+              report: report,
+              isTwoPassPending: vm.isTwoPassPending,
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const Key('run_verify_btn'),
+                onPressed: vm.isVerifying ? null : vm.runFullVerification,
+                icon: vm.isVerifying
+                    ? const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.verified_user_outlined, size: 15),
+                label: Text(
+                  vm.isVerifying
+                      ? 'Running Two-Pass...'
+                      : (vm.isTwoPassPending
+                          ? 'Run Full Two-Pass Check'
+                          : 'Re-Run Two-Pass Check'),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
             for (final check in report.checks) _CheckRow(check: check),
           ],
@@ -678,14 +724,20 @@ class _DesignerHudRail extends StatelessWidget {
 }
 
 class _VerificationSummaryCard extends StatelessWidget {
-  const _VerificationSummaryCard({required this.report});
+  const _VerificationSummaryCard({
+    required this.report,
+    this.isTwoPassPending = false,
+  });
 
   final VerificationReport report;
+  final bool isTwoPassPending;
 
   @override
   Widget build(BuildContext context) {
     final ok = report.passed;
-    final accent = ok ? const Color(0xFF2EE59D) : const Color(0xFFFF3860);
+    final accent = isTwoPassPending
+        ? const Color(0xFFFFC857)
+        : (ok ? const Color(0xFF2EE59D) : const Color(0xFFFF3860));
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -700,13 +752,17 @@ class _VerificationSummaryCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                ok ? Icons.verified : Icons.warning_amber_rounded,
+                isTwoPassPending
+                    ? Icons.pending_outlined
+                    : (ok ? Icons.verified : Icons.warning_amber_rounded),
                 color: accent,
                 size: 18,
               ),
               const SizedBox(width: 6),
               Text(
-                ok ? 'PASSED' : 'CHEESE / FAIL',
+                isTwoPassPending
+                    ? 'PASS 1 ONLY'
+                    : (ok ? 'PASSED' : 'CHEESE / FAIL'),
                 key: const Key('verifier_status_label'),
                 style: TextStyle(
                   fontSize: 13,
