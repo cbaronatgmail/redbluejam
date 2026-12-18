@@ -1,0 +1,28 @@
+{
+  "id": "world_3_barriers_weight",
+  "world": 3,
+  "width": 11,
+  "height": 7,
+  "min_macro_steps": 3,
+  "max_macro_steps": 11,
+  "palette": {
+    "connectors": 0,
+    "jammers": 1,
+    "crates": 1,
+    "color_converters": 0,
+    "red_emitters": 0,
+    "blue_emitters": 0,
+    "red_receivers": 0,
+    "blue_receivers": 0,
+    "pressure_plates": 1,
+    "gates": ["standard"],
+    "allow_windows": true,
+    "allow_item_barriers": true,
+    "allow_fixed_emitter_beams": false,
+    "chambers": 3
+  },
+  "requirements": {
+    "all_entities_mandatory": false,
+    "must_traverse_barrier_empty": true
+  }
+}

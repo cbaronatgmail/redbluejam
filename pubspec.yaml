@@ -6,3 +6,4 @@ environment:
 
 workspace:
   - packages/rbj_core
+  - packages/rbj_gen

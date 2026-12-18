@@ -1,0 +1,28 @@
+{
+  "id": "world_2_the_jam",
+  "world": 2,
+  "width": 11,
+  "height": 7,
+  "min_macro_steps": 5,
+  "max_macro_steps": 11,
+  "palette": {
+    "connectors": 1,
+    "jammers": 1,
+    "crates": 0,
+    "color_converters": 0,
+    "red_emitters": 1,
+    "blue_emitters": 0,
+    "red_receivers": 1,
+    "blue_receivers": 0,
+    "pressure_plates": 0,
+    "gates": ["standard"],
+    "allow_windows": true,
+    "allow_item_barriers": false,
+    "allow_fixed_emitter_beams": false,
+    "chambers": 3
+  },
+  "requirements": {
+    "all_entities_mandatory": true,
+    "must_use_jammer": true
+  }
+}

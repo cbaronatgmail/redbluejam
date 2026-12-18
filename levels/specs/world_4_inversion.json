@@ -1,0 +1,29 @@
+{
+  "id": "world_4_inversion",
+  "world": 4,
+  "width": 11,
+  "height": 7,
+  "min_macro_steps": 3,
+  "max_macro_steps": 11,
+  "palette": {
+    "connectors": 0,
+    "jammers": 0,
+    "crates": 0,
+    "color_converters": 1,
+    "red_emitters": 1,
+    "blue_emitters": 0,
+    "red_receivers": 0,
+    "blue_receivers": 1,
+    "pressure_plates": 0,
+    "gates": ["standard", "inverted"],
+    "allow_windows": true,
+    "allow_item_barriers": false,
+    "allow_fixed_emitter_beams": false,
+    "chambers": 2
+  },
+  "requirements": {
+    "all_entities_mandatory": true,
+    "must_use_converter": true,
+    "must_switch_color": true
+  }
+}

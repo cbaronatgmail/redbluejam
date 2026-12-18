@@ -1,0 +1,34 @@
+{
+  "id": "world_4_reuse_challenge",
+  "world": 4,
+  "width": 11,
+  "height": 7,
+  "min_macro_steps": 5,
+  "max_macro_steps": 11,
+  "palette": {
+    "connectors": 0,
+    "jammers": 1,
+    "crates": 0,
+    "color_converters": 0,
+    "red_emitters": 0,
+    "blue_emitters": 0,
+    "red_receivers": 0,
+    "blue_receivers": 0,
+    "pressure_plates": 2,
+    "gates": ["standard"],
+    "allow_windows": true,
+    "allow_item_barriers": false,
+    "allow_fixed_emitter_beams": false,
+    "chambers": 3
+  },
+  "requirements": {
+    "all_entities_mandatory": false,
+    "must_use_jammer": true,
+    "must_reuse": [
+      { "target": "jammer", "min_times": 2 }
+    ],
+    "must_disconnect": [
+      { "source": "jammer", "target": "any" }
+    ]
+  }
+}
