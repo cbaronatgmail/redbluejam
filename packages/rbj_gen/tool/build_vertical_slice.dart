@@ -507,7 +507,8 @@ void main() {
     _SliceEntry(
       fileName: '08_chained_jammers.json',
       world: 2,
-      subtitle: 'Use two Jammers in sequence to breach two locked chambers',
+      subtitle:
+          'Leapfrog both Jammers across Gates 1 & 2, then weigh down the Plate to open Exit',
       level: LevelCodec.fromJson({
         'id': 'vs_08_chained_jammers',
         'name': '08 · Chained Jammers',
@@ -515,32 +516,39 @@ void main() {
         'height': 7,
         'rows': [
           '###########',
-          '#...#..#.##',
-          '#...G..#.##',
-          '#...#..G.X#',
-          '#...#..#.##',
-          '#...#..#P##',
+          '#..#..G.P##',
+          '#..#..#..##',
+          '#..G..##I##',
+          '#..#####.##',
+          '#..#XG...##',
           '###########',
         ],
         'player': {'x': 1, 'y': 2},
         'pressurePlates': [
           {
             'id': 'p1',
-            'pos': {'x': 8, 'y': 5},
-            'badge': 'circle'
+            'pos': {'x': 8, 'y': 1},
+            'badge': 'circle',
           },
         ],
         'gates': [
           {
             'id': 'g1',
-            'pos': {'x': 4, 'y': 2},
+            'pos': {'x': 3, 'y': 3},
             'kind': 'standard',
             'orientation': 'vertical',
             'primarySource': 'p1',
           },
           {
             'id': 'g2',
-            'pos': {'x': 7, 'y': 3},
+            'pos': {'x': 6, 'y': 1},
+            'kind': 'standard',
+            'orientation': 'vertical',
+            'primarySource': 'p1',
+          },
+          {
+            'id': 'g3',
+            'pos': {'x': 5, 'y': 5},
             'kind': 'standard',
             'orientation': 'vertical',
             'primarySource': 'p1',
@@ -550,12 +558,12 @@ void main() {
           {
             'id': 'j1',
             'kind': 'jammer',
-            'pos': {'x': 1, 'y': 4}
+            'pos': {'x': 1, 'y': 4},
           },
           {
             'id': 'j2',
             'kind': 'jammer',
-            'pos': {'x': 2, 'y': 5}
+            'pos': {'x': 2, 'y': 5},
           },
         ],
       }),
@@ -564,11 +572,18 @@ void main() {
         world: 2,
         width: 11,
         height: 7,
-        minMacroSteps: 5,
-        maxMacroSteps: 7,
+        minMacroSteps: 9,
+        maxMacroSteps: 11,
         requirements: NecessityRequirements(
-          allEntitiesMandatory: false,
+          allEntitiesMandatory: true,
           mustUseJammer: true,
+          mustTraverseBarrierEmpty: true,
+          mustReuse: const [
+            ReuseRequirement(target: 'jammer', minTimes: 2),
+          ],
+          mustDisconnect: const [
+            DisconnectRequirement(source: 'jammer', target: 'g1'),
+          ],
         ),
       ),
     ),

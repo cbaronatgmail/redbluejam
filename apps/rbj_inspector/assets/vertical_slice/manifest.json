@@ -496,18 +496,68 @@
       "id": "vs_08_chained_jammers",
       "name": "08 · Chained Jammers",
       "world": 2,
-      "subtitle": "Use two Jammers in sequence to breach two locked chambers",
-      "optimalSteps": 5,
+      "subtitle": "Leapfrog both Jammers across Gates 1 & 2, then weigh down the Plate to open Exit",
+      "optimalSteps": 9,
       "verifiedChecks": [
         {
           "name": "pass1_step_bounds",
           "passed": true,
-          "detail": "L*=5 (expected [5, 7])"
+          "detail": "L*=9 (expected [9, 11])"
+        },
+        {
+          "name": "mandatory_item:j1",
+          "passed": true,
+          "detail": "Unsolvable without j1 (jammer)"
+        },
+        {
+          "name": "mandatory_item:j2",
+          "passed": true,
+          "detail": "Unsolvable without j2 (jammer)"
+        },
+        {
+          "name": "mandatory_plate:p1",
+          "passed": true,
+          "detail": "Unsolvable without plate p1"
+        },
+        {
+          "name": "mandatory_gate:g1",
+          "passed": true,
+          "detail": "Bypassing gate g1 collapses L* (9 -> 5)"
+        },
+        {
+          "name": "mandatory_gate:g2",
+          "passed": true,
+          "detail": "Bypassing gate g2 collapses L* (9 -> 5)"
+        },
+        {
+          "name": "mandatory_gate:g3",
+          "passed": true,
+          "detail": "Bypassing gate g3 collapses L* (9 -> 5)"
+        },
+        {
+          "name": "mandatory_item_barriers",
+          "passed": true,
+          "detail": "ItemBarriers enforce empty-handed crossing AND block carrying shortcuts"
         },
         {
           "name": "must_use_jammer",
           "passed": true,
           "detail": "Unsolvable without active Jammer"
+        },
+        {
+          "name": "must_traverse_barrier_empty",
+          "passed": true,
+          "detail": "Unsolvable without walking empty-handed through ItemBarrier"
+        },
+        {
+          "name": "must_reuse:jammer>=2",
+          "passed": true,
+          "detail": "Unsolvable without placing jammer >= 2 times"
+        },
+        {
+          "name": "must_disconnect:jammer->g1",
+          "passed": true,
+          "detail": "Unsolvable without disconnecting jammer->g1"
         }
       ],
       "spec": {
@@ -515,8 +565,8 @@
         "world": 2,
         "width": 11,
         "height": 7,
-        "min_macro_steps": 5,
-        "max_macro_steps": 7,
+        "min_macro_steps": 9,
+        "max_macro_steps": 11,
         "palette": {
           "connectors": 1,
           "jammers": 0,
@@ -536,7 +586,20 @@
           "chambers": 2
         },
         "requirements": {
-          "all_entities_mandatory": false,
+          "all_entities_mandatory": true,
+          "must_reuse": [
+            {
+              "target": "jammer",
+              "min_times": 2
+            }
+          ],
+          "must_disconnect": [
+            {
+              "source": "jammer",
+              "target": "g1"
+            }
+          ],
+          "must_traverse_barrier_empty": true,
           "must_use_jammer": true
         }
       }

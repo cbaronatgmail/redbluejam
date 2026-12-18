@@ -704,6 +704,34 @@ final class NecessityVerifier {
       );
       if (res.solvable) return true;
     }
+    // Or invalidates a mandatory pressure plate if removing the barrier lets
+    // the player bypass pressing the plate.
+    for (final plate in allFloorLevel.pressurePlates) {
+      final res = MacroSolver.solve(
+        allFloorLevel,
+        options: SolverOptions(
+          maxExploredStates: maxStates,
+          maxMacroSteps: maxSteps,
+          transitionFilter: (_, __, ___, ____, afterEq) =>
+              !afterEq.isPlateActive(plate.id),
+        ),
+      );
+      if (res.solvable) return true;
+    }
+    // Or invalidates a mandatory receiver if removing the barrier lets the
+    // player bypass powering the receiver.
+    for (final receiver in allFloorLevel.receivers) {
+      final res = MacroSolver.solve(
+        allFloorLevel,
+        options: SolverOptions(
+          maxExploredStates: maxStates,
+          maxMacroSteps: maxSteps,
+          transitionFilter: (_, __, ___, ____, afterEq) =>
+              !afterEq.isReceiverActive(receiver.id),
+        ),
+      );
+      if (res.solvable) return true;
+    }
     // Or invalidates a mandatory gate if bypassing a gate no longer shortens L*.
     for (final gate in allFloorLevel.gates) {
       final res = MacroSolver.solve(
