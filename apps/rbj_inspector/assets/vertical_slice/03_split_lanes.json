@@ -1,0 +1,89 @@
+{
+  "id": "vs_03_split_lanes",
+  "name": "03 · Split Lanes",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#E..#.R####",
+    "#........##",
+    "#..##...GX#",
+    "#........##",
+    "#E..#.R####",
+    "###########"
+  ],
+  "player": {
+    "x": 2,
+    "y": 2
+  },
+  "emitters": [
+    {
+      "id": "eb",
+      "pos": {
+        "x": 1,
+        "y": 5
+      },
+      "color": "blue"
+    },
+    {
+      "id": "er",
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "rb",
+      "pos": {
+        "x": 6,
+        "y": 5
+      },
+      "color": "blue",
+      "badge": "triangle"
+    },
+    {
+      "id": "rr",
+      "pos": {
+        "x": 6,
+        "y": 1
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 8,
+        "y": 3
+      },
+      "kind": "dualColor",
+      "orientation": "vertical",
+      "primarySource": "rr",
+      "secondarySource": "rb"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1",
+      "kind": "connector",
+      "pos": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "connector",
+      "pos": {
+        "x": 1,
+        "y": 4
+      }
+    }
+  ]
+}

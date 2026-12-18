@@ -1,0 +1,71 @@
+{
+  "id": "vs_08_chained_jammers",
+  "name": "08 · Chained Jammers",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#...#..#.##",
+    "#...G..#.##",
+    "#...#..G.X#",
+    "#...#..#.##",
+    "#...#..#P##",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 2
+  },
+  "emitters": [],
+  "receivers": [],
+  "pressurePlates": [
+    {
+      "id": "p1",
+      "pos": {
+        "x": 8,
+        "y": 5
+      },
+      "badge": "circle"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 4,
+        "y": 2
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p1"
+    },
+    {
+      "id": "g2",
+      "pos": {
+        "x": 7,
+        "y": 3
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p1"
+    }
+  ],
+  "items": [
+    {
+      "id": "j1",
+      "kind": "jammer",
+      "pos": {
+        "x": 1,
+        "y": 4
+      }
+    },
+    {
+      "id": "j2",
+      "kind": "jammer",
+      "pos": {
+        "x": 2,
+        "y": 5
+      }
+    }
+  ]
+}

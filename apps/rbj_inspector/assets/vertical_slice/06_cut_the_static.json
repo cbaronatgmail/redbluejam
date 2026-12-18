@@ -1,0 +1,86 @@
+{
+  "id": "vs_06_cut_the_static",
+  "name": "06 · Cut the Static",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#####R#####",
+    "#E..W..W.R#",
+    "#...#..#.##",
+    "#...I..#.##",
+    "#...#E..GX#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 4
+  },
+  "emitters": [
+    {
+      "id": "e_blue",
+      "pos": {
+        "x": 5,
+        "y": 5
+      },
+      "color": "blue",
+      "fixedTargets": [
+        "r_blue"
+      ]
+    },
+    {
+      "id": "e_red",
+      "pos": {
+        "x": 1,
+        "y": 2
+      },
+      "color": "red",
+      "fixedTargets": [
+        "r_red"
+      ]
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r_blue",
+      "pos": {
+        "x": 5,
+        "y": 1
+      },
+      "color": "blue",
+      "badge": "triangle"
+    },
+    {
+      "id": "r_red",
+      "pos": {
+        "x": 9,
+        "y": 2
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 8,
+        "y": 5
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "r_red"
+    }
+  ],
+  "items": [
+    {
+      "id": "j1",
+      "kind": "jammer",
+      "pos": {
+        "x": 1,
+        "y": 5
+      }
+    }
+  ]
+}

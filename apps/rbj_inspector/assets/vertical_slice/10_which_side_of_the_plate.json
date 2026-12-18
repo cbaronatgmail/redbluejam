@@ -1,0 +1,69 @@
+{
+  "id": "vs_10_which_side_of_the_plate",
+  "name": "10 · Which Side of the Plate?",
+  "width": 11,
+  "height": 5,
+  "rows": [
+    "###########",
+    "#...P...#.#",
+    "#...G...GX#",
+    "#...#..P#.#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 2
+  },
+  "emitters": [],
+  "receivers": [],
+  "pressurePlates": [
+    {
+      "id": "p1",
+      "pos": {
+        "x": 4,
+        "y": 1
+      },
+      "badge": "circle"
+    },
+    {
+      "id": "p2",
+      "pos": {
+        "x": 7,
+        "y": 3
+      },
+      "badge": "triangle"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 4,
+        "y": 2
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p1"
+    },
+    {
+      "id": "g2",
+      "pos": {
+        "x": 8,
+        "y": 2
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p2"
+    }
+  ],
+  "items": [
+    {
+      "id": "b1",
+      "kind": "crate",
+      "pos": {
+        "x": 4,
+        "y": 1
+      }
+    }
+  ]
+}

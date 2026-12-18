@@ -1,0 +1,54 @@
+{
+  "id": "vs_05_signal_jam",
+  "name": "05 · Signal Jam",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#....#...##",
+    "#....G...X#",
+    "#...##...##",
+    "#...W....##",
+    "#...#...R##",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 2
+  },
+  "emitters": [],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 8,
+        "y": 5
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 5,
+        "y": 2
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "r1"
+    }
+  ],
+  "items": [
+    {
+      "id": "j1",
+      "kind": "jammer",
+      "pos": {
+        "x": 1,
+        "y": 5
+      }
+    }
+  ]
+}

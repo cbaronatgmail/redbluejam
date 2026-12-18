@@ -729,11 +729,30 @@ final class NecessityVerifier {
     }
     for (final item in state.placedItems) {
       if (!item.kind.isOpticalRelay) continue;
+      final out = eq.nodeOutputs[item.id];
+      if (out == null) continue;
+      // Case 1: Node directly receives both Red and Blue signals and resolves to one color.
       final colors = deliveredColorsByNode[item.id];
-      if (colors != null &&
-          colors.length == 2 &&
-          (eq.nodeOutputs[item.id]?.isActive ?? false)) {
+      if (colors != null && colors.length == 2 && out.isActive) {
         return true;
+      }
+      // Case 2: Equal-hop boundary neutralized crystal or head-on opposite-color clash on a chain.
+      if (out.kind == LaserOutputKind.neutralized) {
+        return true;
+      }
+    }
+    // Case 3: Head-on opposite-color pressure clash on a direct link {A, B}.
+    for (var i = 0; i < eq.laserSegments.length; i++) {
+      final a = eq.laserSegments[i];
+      if (!a.cutByCrossing) continue;
+      for (var j = i + 1; j < eq.laserSegments.length; j++) {
+        final b = eq.laserSegments[j];
+        if (b.cutByCrossing &&
+            a.fromId == b.toId &&
+            a.toId == b.fromId &&
+            a.color != b.color) {
+          return true;
+        }
       }
     }
     return false;

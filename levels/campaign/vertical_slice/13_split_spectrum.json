@@ -1,0 +1,81 @@
+{
+  "id": "vs_13_split_spectrum",
+  "name": "13 · Split Spectrum",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#E....#..R#",
+    "#.....W...#",
+    "#.....G..X#",
+    "#.....W...#",
+    "#.....#..R#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 3
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r_blue",
+      "pos": {
+        "x": 9,
+        "y": 5
+      },
+      "color": "blue",
+      "badge": "diamond"
+    },
+    {
+      "id": "r_red",
+      "pos": {
+        "x": 9,
+        "y": 1
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 6,
+        "y": 3
+      },
+      "kind": "dualColor",
+      "orientation": "vertical",
+      "primarySource": "r_red",
+      "secondarySource": "r_blue"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1",
+      "kind": "connector",
+      "pos": {
+        "x": 1,
+        "y": 5
+      }
+    },
+    {
+      "id": "v1",
+      "kind": "colorConverter",
+      "pos": {
+        "x": 2,
+        "y": 5
+      }
+    }
+  ]
+}

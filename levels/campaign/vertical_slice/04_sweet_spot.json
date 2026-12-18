@@ -1,0 +1,73 @@
+{
+  "id": "vs_04_sweet_spot",
+  "name": "04 · Sweet Spot",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#....#.R###",
+    "#....W...##",
+    "#E...G...X#",
+    "#....W...##",
+    "#....#.R###",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 2
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 1,
+        "y": 3
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 7,
+        "y": 1
+      },
+      "color": "red",
+      "badge": "circle"
+    },
+    {
+      "id": "r2",
+      "pos": {
+        "x": 7,
+        "y": 5
+      },
+      "color": "red",
+      "badge": "diamond"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 5,
+        "y": 3
+      },
+      "kind": "dualColor",
+      "orientation": "vertical",
+      "primarySource": "r1",
+      "secondarySource": "r2"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1",
+      "kind": "connector",
+      "pos": {
+        "x": 1,
+        "y": 5
+      }
+    }
+  ]
+}

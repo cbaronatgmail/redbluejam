@@ -1,0 +1,64 @@
+{
+  "id": "vs_09_shadow_box",
+  "name": "09 · Shadow Box",
+  "width": 11,
+  "height": 5,
+  "rows": [
+    "###########",
+    "#E..I..R#X#",
+    "#...I...G.#",
+    "#...I...#.#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 2
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "color": "red",
+      "fixedTargets": [
+        "r1"
+      ]
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 7,
+        "y": 1
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 8,
+        "y": 2
+      },
+      "kind": "inverted",
+      "orientation": "vertical",
+      "primarySource": "r1"
+    }
+  ],
+  "items": [
+    {
+      "id": "b1",
+      "kind": "crate",
+      "pos": {
+        "x": 1,
+        "y": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "vs_14_hop_pressure",
+  "name": "14 · Hop Pressure",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#E..#....E#",
+    "#...W.....#",
+    "#...##W####",
+    "#....G...X#",
+    "#....#R####",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 4
+  },
+  "emitters": [
+    {
+      "id": "eb",
+      "pos": {
+        "x": 9,
+        "y": 1
+      },
+      "color": "blue"
+    },
+    {
+      "id": "er",
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "rr",
+      "pos": {
+        "x": 6,
+        "y": 5
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 5,
+        "y": 4
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "rr"
+    }
+  ],
+  "items": [
+    {
+      "id": "c_b1",
+      "kind": "connector",
+      "pos": {
+        "x": 8,
+        "y": 2
+      },
+      "links": [
+        "c_b2",
+        "eb"
+      ]
+    },
+    {
+      "id": "c_b2",
+      "kind": "connector",
+      "pos": {
+        "x": 7,
+        "y": 2
+      },
+      "links": [
+        "c_b1",
+        "c_mid"
+      ]
+    },
+    {
+      "id": "c_mid",
+      "kind": "connector",
+      "pos": {
+        "x": 6,
+        "y": 2
+      },
+      "links": [
+        "c_b2",
+        "rr"
+      ]
+    },
+    {
+      "id": "c_red",
+      "kind": "connector",
+      "pos": {
+        "x": 1,
+        "y": 5
+      }
+    }
+  ]
+}

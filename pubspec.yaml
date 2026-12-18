@@ -7,3 +7,4 @@ environment:
 workspace:
   - packages/rbj_core
   - packages/rbj_gen
+  - apps/rbj_inspector

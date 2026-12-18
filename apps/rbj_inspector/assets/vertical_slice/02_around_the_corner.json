@@ -1,0 +1,71 @@
+{
+  "id": "vs_02_around_the_corner",
+  "name": "02 · Around the Corner",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "#E..#..#..#",
+    "#...#..#..#",
+    "#...#..G.X#",
+    "#......W..#",
+    "#......#.R#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 4
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 9,
+        "y": 5
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 7,
+        "y": 3
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "r1"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1",
+      "kind": "connector",
+      "pos": {
+        "x": 2,
+        "y": 5
+      }
+    },
+    {
+      "id": "c2",
+      "kind": "connector",
+      "pos": {
+        "x": 3,
+        "y": 5
+      }
+    }
+  ]
+}

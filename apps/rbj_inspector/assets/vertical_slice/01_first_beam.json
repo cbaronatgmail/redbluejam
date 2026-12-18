@@ -1,0 +1,63 @@
+{
+  "id": "vs_01_first_beam",
+  "name": "01 · First Beam",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "##...G.####",
+    "##...W.####",
+    "#....#...R#",
+    "#..#E##X###",
+    "#...#######",
+    "###########"
+  ],
+  "player": {
+    "x": 3,
+    "y": 5
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 4,
+        "y": 4
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 9,
+        "y": 3
+      },
+      "color": "red",
+      "badge": "circle"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 5,
+        "y": 1
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "r1"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1",
+      "kind": "connector",
+      "pos": {
+        "x": 2,
+        "y": 4
+      }
+    }
+  ]
+}

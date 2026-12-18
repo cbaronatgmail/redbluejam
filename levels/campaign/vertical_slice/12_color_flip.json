@@ -1,0 +1,63 @@
+{
+  "id": "vs_12_color_flip",
+  "name": "12 · Color Flip",
+  "width": 11,
+  "height": 7,
+  "rows": [
+    "###########",
+    "##....G.R##",
+    "##....W..##",
+    "##..E##..X#",
+    "##...######",
+    "##.########",
+    "###########"
+  ],
+  "player": {
+    "x": 4,
+    "y": 4
+  },
+  "emitters": [
+    {
+      "id": "e1",
+      "pos": {
+        "x": 4,
+        "y": 3
+      },
+      "color": "red"
+    }
+  ],
+  "receivers": [
+    {
+      "id": "r1",
+      "pos": {
+        "x": 8,
+        "y": 1
+      },
+      "color": "blue",
+      "badge": "diamond"
+    }
+  ],
+  "pressurePlates": [],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 6,
+        "y": 1
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "r1"
+    }
+  ],
+  "items": [
+    {
+      "id": "v1",
+      "kind": "colorConverter",
+      "pos": {
+        "x": 2,
+        "y": 5
+      }
+    }
+  ]
+}

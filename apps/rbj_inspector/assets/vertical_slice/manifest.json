@@ -1,0 +1,590 @@
+{
+  "levels": [
+    {
+      "file": "01_first_beam.json",
+      "id": "vs_01_first_beam",
+      "name": "01 · First Beam",
+      "world": 1,
+      "subtitle": "Link Red Emitter through the Window to unlock Exit",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_01",
+        "world": 1,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true
+        }
+      }
+    },
+    {
+      "file": "02_around_the_corner.json",
+      "id": "vs_02_around_the_corner",
+      "name": "02 · Around the Corner",
+      "world": 1,
+      "subtitle": "Chain two Connectors around a solid divider wall",
+      "optimalSteps": 5,
+      "spec": {
+        "id": "vs_02",
+        "world": 1,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 5,
+        "max_macro_steps": 7,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true
+        }
+      }
+    },
+    {
+      "file": "03_split_lanes.json",
+      "id": "vs_03_split_lanes",
+      "name": "03 · Split Lanes",
+      "world": 1,
+      "subtitle": "Route Red North and Blue South without crossing streams",
+      "optimalSteps": 5,
+      "spec": {
+        "id": "vs_03",
+        "world": 1,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 5,
+        "max_macro_steps": 7,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true
+        }
+      }
+    },
+    {
+      "file": "04_sweet_spot.json",
+      "id": "vs_04_sweet_spot",
+      "name": "04 · Sweet Spot",
+      "world": 1,
+      "subtitle": "Find the one floor tile that links one Emitter to two Receivers",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_04",
+        "world": 1,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true
+        }
+      }
+    },
+    {
+      "file": "05_signal_jam.json",
+      "id": "vs_05_signal_jam",
+      "name": "05 · Signal Jam",
+      "world": 2,
+      "subtitle": "Aim the Jammer through the Window to force the Exit Gate open",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_05",
+        "world": 2,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_use_jammer": true
+        }
+      }
+    },
+    {
+      "file": "06_cut_the_static.json",
+      "id": "vs_06_cut_the_static",
+      "name": "06 · Cut the Static",
+      "world": 2,
+      "subtitle": "Jam the interfering Blue Emitter so the Red beam opens the distant Gate",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_06",
+        "world": 2,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_use_jammer": true
+        }
+      }
+    },
+    {
+      "file": "07_two_stage_relay.json",
+      "id": "vs_07_two_stage_relay",
+      "name": "07 · Two-Stage Relay",
+      "world": 2,
+      "subtitle": "Jam the first Gate, carry the Connector through, and thread both Windows",
+      "optimalSteps": 5,
+      "spec": {
+        "id": "vs_07",
+        "world": 2,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 5,
+        "max_macro_steps": 7,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true,
+          "must_use_jammer": true
+        }
+      }
+    },
+    {
+      "file": "08_chained_jammers.json",
+      "id": "vs_08_chained_jammers",
+      "name": "08 · Chained Jammers",
+      "world": 2,
+      "subtitle": "Use two Jammers in sequence to breach two locked chambers",
+      "optimalSteps": 5,
+      "spec": {
+        "id": "vs_08",
+        "world": 2,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 5,
+        "max_macro_steps": 7,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_use_jammer": true
+        }
+      }
+    },
+    {
+      "file": "09_shadow_box.json",
+      "id": "vs_09_shadow_box",
+      "name": "09 · Shadow Box",
+      "world": 3,
+      "subtitle": "Block the Red laser with a Crate, then cross the Item Barrier empty-handed",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_09",
+        "world": 3,
+        "width": 11,
+        "height": 5,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_traverse_barrier_empty": true,
+          "must_occlude_beam_with_crate": true
+        }
+      }
+    },
+    {
+      "file": "10_which_side_of_the_plate.json",
+      "id": "vs_10_which_side_of_the_plate",
+      "name": "10 · Which Side of the Plate?",
+      "world": 3,
+      "subtitle": "Step through first, lift the Crate from the far side, and weigh down the Exit plate",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_10",
+        "world": 3,
+        "width": 11,
+        "height": 5,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false
+        }
+      }
+    },
+    {
+      "file": "11_smugglers_detour.json",
+      "id": "vs_11_smugglers_detour",
+      "name": "11 · Smuggler’s Detour",
+      "world": 3,
+      "subtitle": "Cross empty-handed, unlock the side gate for the Crate, then retarget the Connector",
+      "optimalSteps": 7,
+      "spec": {
+        "id": "vs_11",
+        "world": 3,
+        "width": 12,
+        "height": 7,
+        "min_macro_steps": 7,
+        "max_macro_steps": 9,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true,
+          "must_reuse": [
+            {
+              "target": "connector",
+              "min_times": 2
+            }
+          ],
+          "must_traverse_barrier_empty": true
+        }
+      }
+    },
+    {
+      "file": "12_color_flip.json",
+      "id": "vs_12_color_flip",
+      "name": "12 · Color Flip",
+      "world": 4,
+      "subtitle": "Invert a Red beam into Blue using the Color Converter",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_12",
+        "world": 4,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true,
+          "must_switch_color": true,
+          "must_use_converter": true
+        }
+      }
+    },
+    {
+      "file": "13_split_spectrum.json",
+      "id": "vs_13_split_spectrum",
+      "name": "13 · Split Spectrum",
+      "world": 4,
+      "subtitle": "Feed BOTH Red and Blue receivers from a single Red Emitter without crossing",
+      "optimalSteps": 5,
+      "spec": {
+        "id": "vs_13",
+        "world": 4,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 5,
+        "max_macro_steps": 7,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": true,
+          "must_switch_color": true,
+          "must_use_converter": true
+        }
+      }
+    },
+    {
+      "file": "14_hop_pressure.json",
+      "id": "vs_14_hop_pressure",
+      "name": "14 · Hop Pressure",
+      "world": 4,
+      "subtitle": "Overpower a 2-hop Blue chain with a shorter 1-hop Red feed",
+      "optimalSteps": 3,
+      "spec": {
+        "id": "vs_14",
+        "world": 4,
+        "width": 11,
+        "height": 7,
+        "min_macro_steps": 3,
+        "max_macro_steps": 5,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_win_hop_priority": true
+        }
+      }
+    },
+    {
+      "file": "15_grand_swap.json",
+      "id": "vs_15_grand_swap",
+      "name": "15 · Grand Swap",
+      "world": 4,
+      "subtitle": "Jam Gate 1, secure it with the Crate, then disconnect & reuse the Jammer on Gate 2",
+      "optimalSteps": 7,
+      "spec": {
+        "id": "vs_15",
+        "world": 4,
+        "width": 11,
+        "height": 6,
+        "min_macro_steps": 7,
+        "max_macro_steps": 9,
+        "palette": {
+          "connectors": 1,
+          "jammers": 0,
+          "crates": 0,
+          "color_converters": 0,
+          "red_emitters": 1,
+          "blue_emitters": 0,
+          "red_receivers": 1,
+          "blue_receivers": 0,
+          "pressure_plates": 0,
+          "gates": [
+            "standard"
+          ],
+          "allow_windows": true,
+          "allow_item_barriers": false,
+          "allow_fixed_emitter_beams": false,
+          "chambers": 2
+        },
+        "requirements": {
+          "all_entities_mandatory": false,
+          "must_reuse": [
+            {
+              "target": "jammer",
+              "min_times": 2
+            }
+          ],
+          "must_disconnect": [
+            {
+              "source": "jammer",
+              "target": "g1"
+            }
+          ],
+          "must_use_jammer": true
+        }
+      }
+    }
+  ]
+}

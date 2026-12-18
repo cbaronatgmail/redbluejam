@@ -1,0 +1,78 @@
+{
+  "id": "vs_15_grand_swap",
+  "name": "15 · Grand Swap",
+  "width": 11,
+  "height": 6,
+  "rows": [
+    "###########",
+    "#...G....##",
+    "#...#P..#.#",
+    "#...#...GX#",
+    "#...#...#P#",
+    "###########"
+  ],
+  "player": {
+    "x": 1,
+    "y": 1
+  },
+  "emitters": [],
+  "receivers": [],
+  "pressurePlates": [
+    {
+      "id": "p1",
+      "pos": {
+        "x": 5,
+        "y": 2
+      },
+      "badge": "circle"
+    },
+    {
+      "id": "p2",
+      "pos": {
+        "x": 9,
+        "y": 4
+      },
+      "badge": "triangle"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "pos": {
+        "x": 4,
+        "y": 1
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p1"
+    },
+    {
+      "id": "g2",
+      "pos": {
+        "x": 8,
+        "y": 3
+      },
+      "kind": "standard",
+      "orientation": "vertical",
+      "primarySource": "p2"
+    }
+  ],
+  "items": [
+    {
+      "id": "b1",
+      "kind": "crate",
+      "pos": {
+        "x": 6,
+        "y": 4
+      }
+    },
+    {
+      "id": "j1",
+      "kind": "jammer",
+      "pos": {
+        "x": 2,
+        "y": 4
+      }
+    }
+  ]
+}
